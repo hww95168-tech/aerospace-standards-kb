@@ -1,0 +1,30 @@
+# 新增标准条目模板（复制到 data/standards_catalog.yaml 末尾填写）
+# 枚举值请严格参照 schema/taxonomy.yaml
+
+- kb_id: "STD-CN-GB-XXXX"             # 规则：STD-<体系缩写>-<四位序号>
+  doc_number: "GB/T XXXXX-202X"       # 官方标准号（必填，唯一）
+  title_zh: "中文标准全称"             # 中文全称（必填）
+  title_en: "Official English Title"  # 英文原名（国内标准无官方英文名可填 ""）
+  agency_system: "CN-GB"              # 见 taxonomy.yaml -> agency_systems
+  doc_type: "工程技术标准"             # 见 taxonomy.yaml -> doc_types
+  scope_track: "通用基础"              # 通用基础 | 领域细分
+  disciplines:                        # 至少选 1 项，见 taxonomy.yaml -> disciplines
+    - "环境适应性与试验验证"
+  product_levels:                     # 至少选 1 项，见 taxonomy.yaml -> product_levels
+    - "整星/飞行器"
+    - "单机"
+  revision: "202X版"                  # 版本号或年代号
+  release_date: "202X-01-01"          # YYYY-MM-DD（若仅知年份填 YYYY-01-01 并在 remarks 说明）
+  lifecycle_status: "现行 Active"     # 现行 Active | 已修订 Revised | 已废止 Superseded | 草案 Draft
+  supersedes_ref: ""                  # 替代的旧标准号或被替代的新标准号
+  compliance_level: "L1-公开全文"      # L1-公开全文 | L2-付费或受限仅存索引（严禁录入 L3！）
+  storage_mode: "官方公开在线/PDF直链" # 官方公开在线/PDF直链 | 仅公开元数据与摘要 | Markdown结构化已解析
+  source_url: "https://openstd.samr.gov.cn/..."  # 必须为经实测可访问的官方来源链接
+  scope_summary: "用 1~2 句话说明适用范围与核心量化要求。"
+  cross_ref_ids:                      # 关联的跨体系对标 kb_id（可为空列表 []）
+    - "STD-NASA-0001"
+  priority_tier: "Tier1-核心必查"      # Tier1-核心必查 | Tier2-专业常用 | Tier3-扩展参考
+  verified_status: "已核验"            # 已核验 | 待核验
+  verified_by: "你的名字/工号"
+  last_checked_at: "2026-12-28"
+  remarks: "可选：填写工程裁剪注意事项或替代说明"

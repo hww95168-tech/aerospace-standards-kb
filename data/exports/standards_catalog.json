@@ -1,0 +1,2917 @@
+{
+  "schema_version": "1.0.0",
+  "primary_perspective": "China-First",
+  "total_count": 84,
+  "standards": [
+    {
+      "kb_id": "STD-CN-GJB-0001",
+      "doc_number": "GJB 9001C-2017",
+      "title_zh": "质量管理体系要求",
+      "title_en": "Quality management systems requirements",
+      "agency_system": "CN-GJB",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）",
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2017版",
+      "release_date": "2017-05-18",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GJB 9001B-2009",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "我国军工与航天研制单位质量管理体系顶层规范，规定产品要求评审、设计开发控制、技术状态管理、六性融入与供方管控通用要求。",
+      "cross_ref_ids": [
+        "STD-ECSS-0018",
+        "STD-ECSS-0019",
+        "STD-NASA-0001"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "航天型号承研必备质量体系顶层标准，仅收录公开题录与通用管理要点。"
+    },
+    {
+      "kb_id": "STD-CN-GJB-0002",
+      "doc_number": "GJB 450B-2021",
+      "title_zh": "装备可靠性工作通用要求",
+      "title_en": "General requirements for materiel reliability program",
+      "agency_system": "CN-GJB",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2021版",
+      "release_date": "2021-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GJB 450A-2004",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "装备与航天产品可靠性工作大纲，涵盖可靠性建模、分配、预计、FMECA、FTA、降额设计、可靠性增长与鉴定验收试验要求。",
+      "cross_ref_ids": [
+        "STD-NASA-0016",
+        "STD-ECSS-0020"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "原 GJB 450A-2004 已升版为 GJB 450B-2021；发布日仅公开年份按 01-01 占位。"
+    },
+    {
+      "kb_id": "STD-CN-GJB-0003",
+      "doc_number": "GJB 900A-2012",
+      "title_zh": "系统安全性通用大纲",
+      "title_en": "General program for system safety",
+      "agency_system": "CN-GJB",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2012版",
+      "release_date": "2012-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GJB 900-1990",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "系统安全性工程通用大纲，规范危险识别、危险风险评估矩阵、安全设计准则（如禁止单一故障导致灾难后果）与安全性验证。",
+      "cross_ref_ids": [
+        "STD-ECSS-0021",
+        "STD-NASA-0019"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "六性核心标准之一；发布日仅公开年份按 01-01 占位。"
+    },
+    {
+      "kb_id": "STD-CN-GJB-0004",
+      "doc_number": "GJB 2547A-2012",
+      "title_zh": "装备测试性大纲",
+      "title_en": "Materiel testability program",
+      "agency_system": "CN-GJB",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2012版",
+      "release_date": "2012-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GJB 2547-1995",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "规定故障检测率（FDR）、故障隔离率（FIR）、虚警率（FAR）及机内测试（BIT）等测试性设计与验证工作项目。",
+      "cross_ref_ids": [
+        "STD-ECSS-0020",
+        "STD-NASA-0016"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "支撑航天器在轨 FDIR（故障检测、隔离与恢复）设计。"
+    },
+    {
+      "kb_id": "STD-CN-GJB-0005",
+      "doc_number": "GJB 4239-2001",
+      "title_zh": "装备环境工程通用要求",
+      "title_en": "General requirements for materiel environmental engineering",
+      "agency_system": "CN-GJB",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2001版",
+      "release_date": "2001-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "定义装备全寿命周期环境适应性工程工作项目，指导环境剖面剪裁、环境适应性设计与环境试验大纲编制。",
+      "cross_ref_ids": [
+        "STD-ECSS-0007",
+        "STD-NASA-0004"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "六性中“环境适应性”的顶层工作要求。"
+    },
+    {
+      "kb_id": "STD-CN-GJB-0006",
+      "doc_number": "GJB 1027A-2020",
+      "title_zh": "运载器、上面级和航天器试验要求",
+      "title_en": "Test requirements for launch, upper-stage, and space vehicles",
+      "agency_system": "CN-GJB",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2020版",
+      "release_date": "2020-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GJB 1027A-2005",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "我国航天器与运载器环境与功能试验的纲领性规范，涵盖研制、鉴定、验收、准鉴定级力学/热真空/老炼/EMC 等全套试验项目与量级剪裁准则。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0001",
+        "STD-NASA-0004",
+        "STD-NASA-0005",
+        "STD-ECSS-0006"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "对标美军标 MIL-STD-1540 / SMC-S-016 及 NASA GEVS、ECSS-E-ST-10-03C，航天试验验证必查总纲。"
+    },
+    {
+      "kb_id": "STD-CN-GJB-0007",
+      "doc_number": "GJB 151B-2013",
+      "title_zh": "军用设备和分系统电磁发射和敏感度要求与测量",
+      "title_en": "Electromagnetic emission and susceptibility requirements and measurements for military equipment and subsystems",
+      "agency_system": "CN-GJB",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "电磁兼容（EMC/ESD）",
+        "环境适应性与试验验证"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机"
+      ],
+      "revision": "2013版",
+      "release_date": "2013-07-10",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GJB 151A-1997 与 GJB 152A-1997",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "统一规定空间系统等平台的 CE/CS/RE/RS 传导与辐射电磁发射和敏感度限值及测量配置（如 LISN、2m 电源线暴露与直接数据判据）。",
+      "cross_ref_ids": [
+        "STD-NASA-0014",
+        "STD-ECSS-0008"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "航天电子单机 EMC 设计与摸底/鉴定试验核心依据，包含空间系统平台适用矩阵。"
+    },
+    {
+      "kb_id": "STD-CN-GJB-0008",
+      "doc_number": "GJB 5000B-2021",
+      "title_zh": "军用软件能力成熟度模型",
+      "title_en": "Capability maturity model for military software",
+      "agency_system": "CN-GJB",
+      "doc_type": "管理与质量保证",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "软件与FPGA",
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "2021版",
+      "release_date": "2021-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GJB 5000A-2008",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "规范星载/箭载及地面测控软件研发过程域、需求工程、验证确认、配置管理与软件质量保证能力成熟度等级。",
+      "cross_ref_ids": [
+        "STD-NASA-0003",
+        "STD-ECSS-0013",
+        "STD-ECSS-0024"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "军用/航天嵌入式软件过程管理基准，配套 GJB 438C-2021 文档规范。"
+    },
+    {
+      "kb_id": "STD-CN-GJB-0009",
+      "doc_number": "GJB 438C-2021",
+      "title_zh": "军用软件开发文档通用要求",
+      "title_en": "General requirements for military software development documentation",
+      "agency_system": "CN-GJB",
+      "doc_type": "产品规范",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "软件与FPGA"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "2021版",
+      "release_date": "2021-12-30",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GJB 438B-2009",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "规定软件研制任务书、软件需求规格说明（SRS）、接口需求/设计说明（IRS/IDD）、软件设计说明（SDD）及测试文档的完整结构与编制要求。",
+      "cross_ref_ids": [
+        "STD-NASA-0003",
+        "STD-ECSS-0013"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2022-03-01 实施；软件需求分解与交付文档模板核心依据。"
+    },
+    {
+      "kb_id": "STD-CN-QJ-0001",
+      "doc_number": "QJ 2850A-2011",
+      "title_zh": "航天产品多余物预防和控制",
+      "title_en": "Prevention and control of foreign objects in aerospace products",
+      "agency_system": "CN-QJ",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）",
+        "元器件与材料工艺"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机",
+        "模块/板卡"
+      ],
+      "revision": "2011版",
+      "release_date": "2011-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 QJ 2850-1996",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "航天产品设计、工艺、总装、试验全过程多余物（FOD）定义、分级预防、目视/射线/PIND 检查与清理控制要求。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0007",
+        "STD-NASA-0018"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "与公开国标 GB/T 40539-2021 配套参考，多余物控制为中国航天高可靠红线要求。"
+    },
+    {
+      "kb_id": "STD-CN-QJ-0002",
+      "doc_number": "QJ 1693-1989",
+      "title_zh": "电子元器件防静电要求",
+      "title_en": "Electrostatic discharge protection requirements for electronic components",
+      "agency_system": "CN-QJ",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "电磁兼容（EMC/ESD）",
+        "元器件与材料工艺"
+      ],
+      "product_levels": [
+        "单机",
+        "模块/板卡",
+        "元器件/材料"
+      ],
+      "revision": "1989版",
+      "release_date": "1989-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "航天电子元器件与装联全过程防静电（ESD）工作区、接地、包装、转运与人员防护基本要求。",
+      "cross_ref_ids": [
+        "STD-NASA-0018",
+        "STD-ECSS-0008"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "航天电子生产装配线经典 ESD 基础标准，建议同时对照 NASA-STD-8739.6B / ANSI/ESD S20.20。"
+    },
+    {
+      "kb_id": "STD-CN-QJ-0003",
+      "doc_number": "QJ 2630.5-1998",
+      "title_zh": "卫星组件空间环境试验方法 真空冷焊试验",
+      "title_en": "Space environment test methods for satellite components - Vacuum cold welding test",
+      "agency_system": "CN-QJ",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "结构与机构"
+      ],
+      "product_levels": [
+        "单机",
+        "模块/板卡"
+      ],
+      "revision": "1998版",
+      "release_date": "1998-08-30",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://std.samr.gov.cn/",
+      "scope_summary": "规定卫星活动组件及接触副在高真空条件下的冷焊倾向试验设备、条件记录与结果判定方法。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0005",
+        "STD-NASA-0010",
+        "STD-ECSS-0012"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "属于 QJ 2630 卫星组件空间环境试验方法系列标准之一。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0001",
+      "doc_number": "GB/T 42863-2023",
+      "title_zh": "航天器通用试验方法",
+      "title_en": "General test methods for spacecraft",
+      "agency_system": "CN-GB",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "环境适应性与试验验证"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2023版",
+      "release_date": "2023-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=203AC5678702A3696CD53F843EA9C3B1",
+      "scope_summary": "采用国际标准（ISO）转化的我国航天器通用试验方法国家标准，适用于商业航天与民用航天器试验体系建设与项目裁剪。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0006",
+        "STD-NASA-0004",
+        "STD-ECSS-0006"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "标注“采”（采用国际标准），官网公开题录与现行状态，全文需通过正规渠道获取。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0002",
+      "doc_number": "GB/T 34515-2026",
+      "title_zh": "航天器热平衡试验方法",
+      "title_en": "Thermal balance test method for spacecraft",
+      "agency_system": "CN-GB",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "热控"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统"
+      ],
+      "revision": "2026版",
+      "release_date": "2026-04-30",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GB/T 34515-2017（已废止）",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B4DD2016022168C9F77C2D27507CDEAD",
+      "scope_summary": "最新修订版航天器热平衡试验方法国标（2026-08-01 实施），规范热控模型修正、外热流模拟与热平衡工况验证流程。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0003",
+        "STD-ECSS-0010",
+        "STD-NASA-0004"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "注意：旧版 GB/T 34515-2017 已废止，请使用 2026 新版！"
+    },
+    {
+      "kb_id": "STD-CN-GB-0003",
+      "doc_number": "GB/T 34522-2017",
+      "title_zh": "航天器热真空试验方法",
+      "title_en": "Thermal vacuum test method for spacecraft",
+      "agency_system": "CN-GB",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "热控"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2017版",
+      "release_date": "2017-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=676D22B079B710E5211DA5837754582B",
+      "scope_summary": "规定航天器及组件在真空、高低温循环环境下的热真空试验条件、温度驻留、功能测试与合格判据，支持国家标准全文公开免费下载。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0006",
+        "STD-NASA-0004",
+        "STD-ECSS-0006"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "官网支持在线预览与下载。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0004",
+      "doc_number": "GB/T 47271-2026",
+      "title_zh": "航天器声试验方法",
+      "title_en": "Acoustic test method for spacecraft",
+      "agency_system": "CN-GB",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "结构与机构"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统"
+      ],
+      "revision": "2026版",
+      "release_date": "2026-03-31",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/nd?no=2721",
+      "scope_summary": "2026 年新发布实施（2026-07-01）的航天器混响声场声试验国家标准，用于考核发射段高强度噪声激励下的结构与单机响应。",
+      "cross_ref_ids": [
+        "STD-NASA-0006",
+        "STD-ECSS-0006"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "可直接对标 2026 年最新修订的 NASA-STD-7001C 有效载荷振声试验准则。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0005",
+      "doc_number": "GB/T 46189-2025",
+      "title_zh": "空间环境 航天器组件空间环境效应地面模拟试验通用要求",
+      "title_en": "Space environment—General requirements of ground simulation tests for space environmental effects on spacecraft components",
+      "agency_system": "CN-GB",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "元器件与材料工艺"
+      ],
+      "product_levels": [
+        "单机",
+        "模块/板卡",
+        "元器件/材料"
+      ],
+      "revision": "2025版",
+      "release_date": "2025-10-05",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2D58E4E5F395FC80879D520F009B76D5",
+      "scope_summary": "规范航天器组件级辐射、原子氧、空间充放电、微流星体等空间环境效应地面模拟试验通用技术要求。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0006",
+        "STD-ECSS-0007",
+        "STD-NASA-0015"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2025 年最新发布的组件级空间环境效应地面模拟国标。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0006",
+      "doc_number": "GB/T 41543-2022",
+      "title_zh": "空间环境 航天材料空间环境效应模拟试验通用规范",
+      "title_en": "Space environment—General principles and criteria of space environmental effect simulation tests for aerospace materials",
+      "agency_system": "CN-GB",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "元器件与材料工艺",
+        "环境适应性与试验验证"
+      ],
+      "product_levels": [
+        "元器件/材料"
+      ],
+      "revision": "2022版",
+      "release_date": "2022-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2E47384D501BEB36C01B03DDBE5F3053",
+      "scope_summary": "规定航天用材料在真空出气、紫外/带电粒子辐照、原子氧与热循环等空间环境效应模拟试验中的通用原则与评价准则。",
+      "cross_ref_ids": [
+        "STD-NASA-0013",
+        "STD-ECSS-0007"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "航天材料选型与空间环境适用性评价核心国标。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0007",
+      "doc_number": "GB/T 40539-2021",
+      "title_zh": "航天器多余物预防和控制要求",
+      "title_en": "Requirements for prevention and control of foreign object debris on spacecraft",
+      "agency_system": "CN-GB",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）",
+        "元器件与材料工艺"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2021版",
+      "release_date": "2021-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/",
+      "scope_summary": "明确航天器多余物（FOD）定义及从设计防引入、工艺管控、总装防遗留到检测验证的全流程控制要求。",
+      "cross_ref_ids": [
+        "STD-CN-QJ-0001",
+        "STD-NASA-0018"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "商业航天与通用航天器可直接引用的公开国家标准版多余物控制规范。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0008",
+      "doc_number": "GB/T 6494-2017",
+      "title_zh": "航天用太阳电池电性能测试方法",
+      "title_en": "Measurement method for electrical characteristics of aerospace solar cells",
+      "agency_system": "CN-GB",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "供配电与电装"
+      ],
+      "product_levels": [
+        "分系统",
+        "元器件/材料"
+      ],
+      "revision": "2017版",
+      "release_date": "2017-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2B4971032BCF499BC0A91573726A38A1",
+      "scope_summary": "规范航天太阳电池在 AM0 光谱条件下的伏安特性、开路电压、短路电流与最大功率点电性能测试方法。",
+      "cross_ref_ids": [
+        "STD-ECSS-0008"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "供配电分系统太阳电池阵设计检验基础标准。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0009",
+      "doc_number": "GB/T 42037-2022",
+      "title_zh": "空间数据与信息传输系统 参考体系架构",
+      "title_en": "Space data and information transfer systems—Reference architecture",
+      "agency_system": "CN-GB",
+      "doc_type": "通信与接口协议",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "测控通信与总线协议",
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "地面/运控"
+      ],
+      "revision": "2022版",
+      "release_date": "2022-10-12",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=465F227536D3E4DD4142FB9BDE1A9DDA",
+      "scope_summary": "建立我国空间数据与信息传输系统顶层参考架构，统一星地链路、星间链路、星载数据流与地面运控交互的协议分层视图。",
+      "cross_ref_ids": [
+        "STD-CCSDS-0003",
+        "STD-CCSDS-0004",
+        "STD-ECSS-0016"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "SAC/TC425 空间数据与信息传输系列国标的顶层架构入口。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0010",
+      "doc_number": "GB/T 46525-2025",
+      "title_zh": "空间数据与信息传输系统 航天器信息系统业务和协议体系结构",
+      "title_en": "Space data and information transfer systems—Spacecraft onboard information system service and protocol architecture",
+      "agency_system": "CN-GB",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议",
+        "软件与FPGA"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2025版",
+      "release_date": "2025-10-31",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=87D810A9877C7FF25A874AD7DA5DBB3E",
+      "scope_summary": "定义航天器星载信息系统分层业务与协议栈架构，支撑星载数据管理（OBDH）与载荷即插即用互联设计。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0011",
+        "STD-CCSDS-0004",
+        "STD-ECSS-0016"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2025 年最新发布的星载信息系统架构国标，对标 CCSDS SOIS 与 ECSS 航电架构。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0011",
+      "doc_number": "GB/T 43374-2023",
+      "title_zh": "空间数据与信息传输系统 航天器信息系统软件体系结构",
+      "title_en": "Space data and information transfer systems—Spacecraft information system software architecture",
+      "agency_system": "CN-GB",
+      "doc_type": "产品规范",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "软件与FPGA",
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机"
+      ],
+      "revision": "2023版",
+      "release_date": "2023-11-27",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=6A9CF5FAA252A647C186A9355394D947",
+      "scope_summary": "规定航天器星载信息系统分层软件架构、中间件接口与服务抽象模型，指导星载嵌入式软件模块化复用设计。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0008",
+        "STD-ECSS-0013",
+        "STD-NASA-0003"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "适用于星务计算机及载荷嵌入式软件架构设计。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0012",
+      "doc_number": "GB/T 43669-2024",
+      "title_zh": "空间数据与信息传输系统 航天器1553B总线通信协议",
+      "title_en": "Space data and information transfer systems—1553B data bus communication protocol for spacecraft",
+      "agency_system": "CN-GB",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议",
+        "供配电与电装"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "模块/板卡"
+      ],
+      "revision": "2024版",
+      "release_date": "2024-03-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4E956798E7798BCD8C88455686117E43",
+      "scope_summary": "规定航天器星载 MIL-STD-1553B 总线 BC/RT 调度、子地址分配、时间同步与冗余容错通信协议要求。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0013",
+        "STD-ECSS-0014"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "高可靠星载低速控制总线（1553B）最新国标。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0013",
+      "doc_number": "GB/T 43671-2024",
+      "title_zh": "空间数据与信息传输系统 航天器CAN总线通信协议",
+      "title_en": "Space data and information transfer systems—CAN data bus communication protocol for spacecraft",
+      "agency_system": "CN-GB",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议",
+        "供配电与电装"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "模块/板卡"
+      ],
+      "revision": "2024版",
+      "release_date": "2024-03-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=941B1766F534DFC864D744634A485E38",
+      "scope_summary": "规定航天器星载 CAN 总线物理层、帧标识仲裁、双总线冗余切换、故障隔离与业务传输协议，广泛用于商业小卫星与单机互联。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0012",
+        "STD-ECSS-0014"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2024-07-01 实施，微小卫星/商业卫星星载控制总线必查规范。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0014",
+      "doc_number": "GB/T 46724-2025",
+      "title_zh": "空间数据与信息传输系统 DVB-S2标准承载空间数据链路协议",
+      "title_en": "Space data and information transfer systems—Space data link protocols over ETSI DVB-S2 standard",
+      "agency_system": "CN-GB",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "2025版",
+      "release_date": "2025-12-02",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=27218ADFDD8249107FAD7B67F915C90F",
+      "scope_summary": "规范高速数传链路利用 ETSI DVB-S2 自适应编码调制（ACM/VCM）承载 CCSDS 空间数据链路帧的适配协议。",
+      "cross_ref_ids": [
+        "STD-CCSDS-0002",
+        "STD-CCSDS-0007"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "直接对标 CCSDS 131.3-B-2，遥感/宽带卫星高速数传设计重点参考。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0015",
+      "doc_number": "GB/T 43372-2023",
+      "title_zh": "空间数据与信息传输系统 深空光通信物理层",
+      "title_en": "Space data and information transfer systems—Deep space optical communications physical layer",
+      "agency_system": "CN-GB",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机"
+      ],
+      "revision": "2023版",
+      "release_date": "2023-11-27",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=9704A45FD39E16077355295FE360F050",
+      "scope_summary": "规定深空激光通信光波长、脉冲位置调制（PPM）及物理层光信号参数规范。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0009"
+      ],
+      "priority_tier": "Tier3-扩展参考",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "激光通信载荷与深空链路拓展参考标准。"
+    },
+    {
+      "kb_id": "STD-CN-GB-0016",
+      "doc_number": "GB/T 43424-2023",
+      "title_zh": "空间数据与信息传输系统 运载火箭/航天器图像通信要求",
+      "title_en": "Space data and information transfer systems—Requirement for launch vehicle/spacecraft image communications",
+      "agency_system": "CN-GB",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机"
+      ],
+      "revision": "2023版",
+      "release_date": "2023-11-27",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=CB1C674AE34F91493F3C78D27C02A50A",
+      "scope_summary": "规定运载火箭与航天器遥测监视图像压缩、封包及空间链路传输通信要求。",
+      "cross_ref_ids": [
+        "STD-CCSDS-0003",
+        "STD-CCSDS-0007"
+      ],
+      "priority_tier": "Tier3-扩展参考",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "光学载荷与工程监视相机数传协议参考。"
+    },
+    {
+      "kb_id": "STD-NASA-0001",
+      "doc_number": "NPR 7120.5F",
+      "title_zh": "NASA 航天计划与项目管理要求",
+      "title_en": "NASA Space Flight Program and Project Management Requirements",
+      "agency_system": "NASA-NODIS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统"
+      ],
+      "revision": "Rev.F w/Change 4",
+      "release_date": "2021-08-03",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NPR 7120.5E（最新临时指令 NID 7120.148）",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://nodis3.gsfc.nasa.gov/displayDir.cfm?t=NPR&c=7120&s=5E",
+      "scope_summary": "定义 NASA 航天项目全寿命周期阶段划分（Pre-Phase A 至 Phase F）、关键评审节点（SRR/PDR/CDR/TRR/FRR）与基线治理要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0001",
+        "STD-ECSS-0002",
+        "STD-ISO-0002"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "NASA 航天项目管理总纲，需同步关注官方页面提示的临时指令 NID 7120.148。"
+    },
+    {
+      "kb_id": "STD-NASA-0002",
+      "doc_number": "NPR 7123.1C",
+      "title_zh": "NASA 系统工程过程与要求",
+      "title_en": "NASA Systems Engineering Processes and Requirements",
+      "agency_system": "NASA-NODIS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.C",
+      "release_date": "2020-02-14",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NPR 7123.1B",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_0001_&page_name=ALL",
+      "scope_summary": "建立 NASA 17 项系统工程核心技术过程（利益相关方期望、需求分解、逻辑分解、设计方案、实现、集成、验证、确认与技术管理）。",
+      "cross_ref_ids": [
+        "STD-ECSS-0004",
+        "STD-CN-GJB-0001"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "正向需求分解与系统工程方法论的权威工程范本。"
+    },
+    {
+      "kb_id": "STD-NASA-0003",
+      "doc_number": "NPR 7150.2C",
+      "title_zh": "NASA 软件工程要求",
+      "title_en": "NASA Software Engineering Requirements",
+      "agency_system": "NASA-NODIS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "软件与FPGA"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "Rev.C",
+      "release_date": "2019-08-02",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NPR 7150.2B",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://nodis3.gsfc.nasa.gov/",
+      "scope_summary": "按软件安全关键等级（Class A~F）定义星载与地面软件需求管理、设计、编码、静态分析、验证与配置管理要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0008",
+        "STD-CN-GJB-0009",
+        "STD-ECSS-0013",
+        "STD-NASA-0019"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "常与 NASA-STD-8739.8B 软件保证标准联合使用。"
+    },
+    {
+      "kb_id": "STD-NASA-0004",
+      "doc_number": "GSFC-STD-7000B",
+      "title_zh": "通用环境验证标准（GEVS）",
+      "title_en": "General Environmental Verification Standard (GEVS) for GSFC Flight Programs and Projects",
+      "agency_system": "NASA-Center",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "结构与机构",
+        "热控",
+        "电磁兼容（EMC/ESD）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.B",
+      "release_date": "2021-04-28",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 GSFC-STD-7000A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/GSFC/GSFC-STD-7000",
+      "scope_summary": "全球商业航天与微小卫星最常用的环境验证工程圣经，给出具体的通用随机振动谱（14.1 Grms 验收/鉴定准则）、冲击、热真空循环、热平衡与 EMC 验证要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0006",
+        "STD-CN-GB-0001",
+        "STD-CN-GB-0003",
+        "STD-ECSS-0006"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2026-04-24 行政延期有效，全公开免费 PDF，定量试验量级表格极其清晰。"
+    },
+    {
+      "kb_id": "STD-NASA-0005",
+      "doc_number": "NASA-STD-7002B",
+      "title_zh": "有效载荷试验要求",
+      "title_en": "Payload Test Requirements",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "环境适应性与试验验证"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.B w/Change 1",
+      "release_date": "2018-06-06",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-7002A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/all-standards",
+      "scope_summary": "NASA 局级有效载荷鉴定、准鉴定（Protoflight）与验收试验矩阵规范，定义试验余量因子与剪裁审批规则。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0006",
+        "STD-NASA-0004",
+        "STD-ECSS-0006"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "与 GSFC-STD-7000B 互为补充，给出全 NASA 统一的 Protoflight 试验矩阵。"
+    },
+    {
+      "kb_id": "STD-NASA-0006",
+      "doc_number": "NASA-STD-7001C",
+      "title_zh": "有效载荷振动与声学试验准则",
+      "title_en": "Payload Vibroacoustic Test Criteria",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "结构与机构"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.C",
+      "release_date": "2026-07-14",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-7001B",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-7001",
+      "scope_summary": "2026 年最新修订版，规定 A/B/C 类有效载荷（D 类作指南）声学与随机振动试验量级、试验因子、持续时间及力限振动控制方法。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0004",
+        "STD-CN-GJB-0006",
+        "STD-ECSS-0006"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2026-07-14 批准生效，公开免费下载。"
+    },
+    {
+      "kb_id": "STD-NASA-0007",
+      "doc_number": "NASA-STD-7009B",
+      "title_zh": "模型与仿真标准",
+      "title_en": "Standard for Models and Simulations",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "总体SE与项目管理",
+        "环境适应性与试验验证"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统"
+      ],
+      "revision": "Rev.B",
+      "release_date": "2024-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-7009A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/all-standards",
+      "scope_summary": "规定用于航天关键工程决策的数值仿真模型的可信度评估（CAS）、校核验证与确认（VV&A）及不确定度量化要求。",
+      "cross_ref_ids": [
+        "STD-ECSS-0005"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "MBSE 与有限元/热分析仿真可信度评审核心参考标准。"
+    },
+    {
+      "kb_id": "STD-NASA-0008",
+      "doc_number": "NASA-STD-5001B",
+      "title_zh": "航天硬件结构设计与试验安全系数",
+      "title_en": "Structural Design and Test Factors of Safety for Spaceflight Hardware",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "结构与机构"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.B w/Change 3",
+      "release_date": "2022-10-24",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-5001A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-5001",
+      "scope_summary": "明确金属、复合材料、压力容器、紧固件及玻璃等航天结构的最小屈服/极限安全系数、静力试验因子与疲劳寿命因子。",
+      "cross_ref_ids": [
+        "STD-ECSS-0011",
+        "STD-NASA-0009"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "结构强度设计与安全裕度计算必查基准。"
+    },
+    {
+      "kb_id": "STD-NASA-0009",
+      "doc_number": "NASA-STD-5002B",
+      "title_zh": "航天器与有效载荷载荷分析标准",
+      "title_en": "Load Analyses of Spacecraft and Payloads",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "结构与机构"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统"
+      ],
+      "revision": "Rev.B",
+      "release_date": "2026-03-10",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-5002A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-5002",
+      "scope_summary": "2026 年最新修订版，规定发射段星箭耦合载荷分析（CLA）、有限元模型相关性与设计极限载荷确定方法。",
+      "cross_ref_ids": [
+        "STD-NASA-0008",
+        "STD-ECSS-0011"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2026-03-10 批准生效，公开免费下载。"
+    },
+    {
+      "kb_id": "STD-NASA-0010",
+      "doc_number": "NASA-STD-5017B",
+      "title_zh": "航天机构设计与研制要求",
+      "title_en": "Design and Development Requirements for Mechanisms",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "结构与机构"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.B",
+      "release_date": "2022-12-06",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-5017A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/all-standards",
+      "scope_summary": "规定展开机构、压紧释放、驱动电机与轴承润滑的力矩裕度因子、寿命试验系数、真空摩擦学与防卡死设计准则。",
+      "cross_ref_ids": [
+        "STD-ECSS-0012",
+        "STD-CN-QJ-0003"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "机构类产品（太阳翼展开/天线指向/解锁分离）必查规范。"
+    },
+    {
+      "kb_id": "STD-NASA-0011",
+      "doc_number": "NASA-STD-5019A",
+      "title_zh": "航天硬件断裂控制要求",
+      "title_en": "Fracture Control Requirements for Spaceflight Hardware",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "结构与机构",
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.A w/Change 4",
+      "release_date": "2016-02-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-5019",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-5019",
+      "scope_summary": "规定断裂关键件识别、损伤容限分析、无损检测（NDE）与安全寿命验证要求，防止灾难性结构断裂失效。",
+      "cross_ref_ids": [
+        "STD-NASA-0008",
+        "STD-ECSS-0011"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "载人航天及压力容器/高危承力件必查规范。"
+    },
+    {
+      "kb_id": "STD-NASA-0012",
+      "doc_number": "NASA-STD-5005D",
+      "title_zh": "地面支持设备（GSE）设计与制造标准",
+      "title_en": "Standard for the Design and Fabrication of Ground Support Equipment",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "地面支持与运控",
+        "结构与机构"
+      ],
+      "product_levels": [
+        "地面/运控"
+      ],
+      "revision": "Rev.D w/Change 2",
+      "release_date": "2024-09-30",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-5005C",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-5005",
+      "scope_summary": "规定总装吊装工装、运输包装箱及测试地面支持设备（GSE）的安全系数、防误操作与可靠性制造要求。",
+      "cross_ref_ids": [
+        "STD-ECSS-0016"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2024-09-30 复审有效，涵盖机械与电气 GSE 设计规范。"
+    },
+    {
+      "kb_id": "STD-NASA-0013",
+      "doc_number": "NASA-STD-6016C",
+      "title_zh": "航天器标准材料与工艺要求",
+      "title_en": "Standard Materials and Processes Requirements for Spacecraft",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "元器件与材料工艺"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机",
+        "元器件/材料"
+      ],
+      "revision": "Rev.C w/Change 2",
+      "release_date": "2021-09-30",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-6016B",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-6016",
+      "scope_summary": "规定航天器金属/非金属材料选型、真空出气（TML≤1.0%, CVCM≤0.1%）、应力腐蚀防护、禁限用材料（纯锡须/锌/镉）及工艺评定要求。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0006",
+        "STD-ECSS-0023"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "航天材料与工艺（M&P）核心总纲，公开免费下载。"
+    },
+    {
+      "kb_id": "STD-NASA-0014",
+      "doc_number": "NASA-STD-4003A",
+      "title_zh": "航天器与飞行设备电搭接标准",
+      "title_en": "Electrical Bonding for NASA Launch Vehicles, Spacecraft, Payloads, and Flight Equipment",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "电磁兼容（EMC/ESD）",
+        "供配电与电装"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.A w/Change 1 (Revalidated 2026)",
+      "release_date": "2026-03-13",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-4003",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-4003",
+      "scope_summary": "分类规定结构搭接、射频屏蔽搭接、防静电/雷击搭接的直流阻抗限值与接触面处理要求（禁用镁合金作主回流路径等）。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0007",
+        "STD-ECSS-0008"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2026-03-13 复审确认现行有效，电装与机箱接地设计必查。"
+    },
+    {
+      "kb_id": "STD-NASA-0015",
+      "doc_number": "NASA-HDBK-4002B",
+      "title_zh": "空间充放电效应缓解指南",
+      "title_en": "Mitigating In-Space Charging Effects—A Guideline",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程手册与指南",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "电磁兼容（EMC/ESD）",
+        "环境适应性与试验验证"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "单机",
+        "元器件/材料"
+      ],
+      "revision": "Rev.B",
+      "release_date": "2022-06-07",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-HDBK-4002A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/all-standards",
+      "scope_summary": "详述轨道等离子体表面充电与高能电子深层介质充电防护设计指南、接地泄放电阻取值与试验方法。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0005",
+        "STD-ECSS-0007"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "GEO/MEO 及极轨卫星充放电防护权威工程手册。"
+    },
+    {
+      "kb_id": "STD-NASA-0016",
+      "doc_number": "NASA-STD-8729.1A",
+      "title_zh": "航天与支持系统可靠性与维修性（R&M）标准",
+      "title_en": "NASA Reliability and Maintainability (R&M) Standard for Spaceflight and Support Systems",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.A",
+      "release_date": "2017-06-13",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-8729.1",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-87291",
+      "scope_summary": "OSMA 强制标准，规定航天系统全寿命周期可靠性与维修性目标分解、冗余容错、FMEA、单点故障评审与 R&M 验证策略。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0002",
+        "STD-CN-GJB-0004",
+        "STD-ECSS-0020"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "对标我国 GJB 450B-2021 与欧空局 ECSS-Q-ST-30C。"
+    },
+    {
+      "kb_id": "STD-NASA-0017",
+      "doc_number": "NASA-STD-8739.1B",
+      "title_zh": "电子装联高分子聚合物应用工艺标准",
+      "title_en": "Workmanship Standard for Polymeric Application on Electronic Assemblies",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "元器件与材料工艺",
+        "供配电与电装"
+      ],
+      "product_levels": [
+        "单机",
+        "模块/板卡"
+      ],
+      "revision": "Rev.B w/Change 2",
+      "release_date": "2021-10-04",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-8739.1A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-87391",
+      "scope_summary": "规定航天印制板组件加固胶（Staking）、三防敷形涂覆（Conformal Coating）、粘接与灌封工艺质量验收准则。",
+      "cross_ref_ids": [
+        "STD-NASA-0018",
+        "STD-ECSS-0023"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "电子单机抗力学加固与三防涂覆实用工艺标准。"
+    },
+    {
+      "kb_id": "STD-NASA-0018",
+      "doc_number": "NASA-STD-8739.6B",
+      "title_zh": "NASA 制造工艺与静电防护（ESD）实施要求",
+      "title_en": "Implementation Requirements for NASA Workmanship Standards",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "元器件与材料工艺",
+        "电磁兼容（EMC/ESD）",
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "单机",
+        "模块/板卡",
+        "元器件/材料"
+      ],
+      "revision": "Rev.B",
+      "release_date": "2021-02-04",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-8739.6A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/all-standards",
+      "scope_summary": "汇总 NASA 焊接、线缆束、光纤、聚合物与 ESD 控制（引用 ANSI/ESD S20.20）实施要求，并明确对 IPC 宇航附加规范的补充与优先序。",
+      "cross_ref_ids": [
+        "STD-CN-QJ-0001",
+        "STD-CN-QJ-0002",
+        "STD-CN-GB-0007",
+        "STD-ECSS-0023"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "电子装联制造与工艺质量控制总入口标准。"
+    },
+    {
+      "kb_id": "STD-NASA-0019",
+      "doc_number": "NASA-STD-8739.8B",
+      "title_zh": "软件保证与软件安全标准",
+      "title_en": "Software Assurance and Software Safety Standard",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "软件与FPGA",
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "Rev.B",
+      "release_date": "2022-09-08",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-8739.8A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/all-standards",
+      "scope_summary": "规定安全关键软件的独立验证与确认（IV&V）、危险控制软件分析、软件可靠性与代码安全保证要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0008",
+        "STD-CN-GJB-0003",
+        "STD-ECSS-0024"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "与 NPR 7150.2C 配合使用，对标 ECSS-Q-ST-80C。"
+    },
+    {
+      "kb_id": "STD-NASA-0020",
+      "doc_number": "NASA-STD-8719.14C",
+      "title_zh": "限制轨道碎片过程标准",
+      "title_en": "Process for Limiting Orbital Debris",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "空间安全与碎片减缓"
+      ],
+      "product_levels": [
+        "整星/飞行器"
+      ],
+      "revision": "Rev.C",
+      "release_date": "2021-11-05",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-8719.14B",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/standard/NASA/NASA-STD-871914",
+      "scope_summary": "规定航天器与末级火箭任务中防解体、能量钝化、离轨处置寿命与再入烧蚀地面伤亡风险评估技术规范。",
+      "cross_ref_ids": [
+        "STD-ISO-0001",
+        "STD-ECSS-0017"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "配套 NASA-HDBK-8719.14 使用，低轨星座设计必查。"
+    },
+    {
+      "kb_id": "STD-NASA-0021",
+      "doc_number": "NASA-STD-1006A",
+      "title_zh": "空间系统保护标准",
+      "title_en": "Space System Protection Standard",
+      "agency_system": "NASA-NTSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "空间安全与碎片减缓",
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "地面/运控"
+      ],
+      "revision": "Rev.A",
+      "release_date": "2022-06-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 NASA-STD-1006",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://standards.nasa.gov/all-standards",
+      "scope_summary": "规定遥控指令链加密认证（主/备指令链保护）、PNT 导航抗欺骗/抗干扰恢复力及不明射频干扰上报 6 项核心空间网络安全保护要求。",
+      "cross_ref_ids": [
+        "STD-ECSS-0017",
+        "STD-CCSDS-0006"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "空间系统网络安全与指令防劫持新兴高频标准。"
+    },
+    {
+      "kb_id": "STD-ECSS-0001",
+      "doc_number": "ECSS-S-ST-00-01C Rev.1",
+      "title_zh": "ECSS 空间系统术语表",
+      "title_en": "ECSS system — Glossary of terms",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2023-10-11",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-S-ST-00-01C (2012)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/",
+      "scope_summary": "统一 ECSS 全部管理、工程、产品保证与可持续性分支的专业术语与缩略语标准定义。",
+      "cross_ref_ids": [
+        "STD-NASA-0002"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "阅读 ECSS 规范时校准英文专业术语口径的必备词典。"
+    },
+    {
+      "kb_id": "STD-ECSS-0002",
+      "doc_number": "ECSS-M-ST-10C Rev.1",
+      "title_zh": "空间项目管理—项目规划与实施",
+      "title_en": "Space project management — Project planning and implementation",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2009-03-06",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-M-ST-10C (2008)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/",
+      "scope_summary": "定义欧洲航天项目 Phase 0 至 Phase F 全寿命周期划分、里程碑评审（PRR/SRR/PDR/CDR/QR/AR/FRR）与客户-供应商管理模型。",
+      "cross_ref_ids": [
+        "STD-NASA-0001",
+        "STD-ISO-0002",
+        "STD-CN-GJB-0001"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "ECSS 官网免费注册下载。"
+    },
+    {
+      "kb_id": "STD-ECSS-0003",
+      "doc_number": "ECSS-M-ST-40C Rev.1",
+      "title_zh": "空间项目管理—技术状态与信息管理",
+      "title_en": "Space project management — Configuration and information management",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2009-03-06",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-M-ST-40C (2008)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standard/ecss-m-st-40c-rev-1-configuration-and-information-management/",
+      "scope_summary": "规范航天产品功能/分配/产品基线建立、工程变更（ECR/ECP）、偏离/超差（RFD/RFW）与数据包交付控制。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0001",
+        "STD-NASA-0001"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "对标国内航天型号技术状态管理与偏离审批流程。"
+    },
+    {
+      "kb_id": "STD-ECSS-0004",
+      "doc_number": "ECSS-E-ST-10C Rev.1",
+      "title_zh": "空间工程—系统工程通用要求",
+      "title_en": "Space engineering — System engineering general requirements",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2017-02-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-ST-10C (2009)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standard/ecss-e-st-10c-rev-1-system-engineering-general-requirements-15-february-2017/",
+      "scope_summary": "规定航天系统工程总体任务、需求工程、功能与物理架构设计、接口控制、设计评审数据包（DRD）与各专业集成要求。",
+      "cross_ref_ids": [
+        "STD-NASA-0002",
+        "STD-ECSS-0005"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "配套 ECSS-E-ST-10-06C（技术需求规范编写）可作为需求分解标杆参考。"
+    },
+    {
+      "kb_id": "STD-ECSS-0005",
+      "doc_number": "ECSS-E-ST-10-02C Rev.1",
+      "title_zh": "空间工程—验证",
+      "title_en": "Space engineering — Verification",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "环境适应性与试验验证",
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2018-02-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-ST-10-02C (2009)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/engineering/",
+      "scope_summary": "定义航天产品验证流程、模型哲学（STM/EM/QM/PFM/FM）、四种验证方法（试验 T/分析 A/设计评审 ROD/检验 I）及验证控制文件（VCD）。",
+      "cross_ref_ids": [
+        "STD-ECSS-0006",
+        "STD-CN-GJB-0006",
+        "STD-NASA-0004"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "构建需求验证矩阵（RVM / VCD）的最佳工程参考规范。"
+    },
+    {
+      "kb_id": "STD-ECSS-0006",
+      "doc_number": "ECSS-E-ST-10-03C Rev.1",
+      "title_zh": "空间工程—试验",
+      "title_en": "Space engineering — Testing",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "环境适应性与试验验证"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2022-05-31",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-ST-10-03C (2012)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/engineering/",
+      "scope_summary": "欧空局整星与单机级鉴定/准鉴定/验收试验总规范，系统规定振动、声学、冲击、热真空循环、热平衡、EMC、磁矩与检漏试验要求与容差。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0006",
+        "STD-CN-GB-0001",
+        "STD-CN-GB-0003",
+        "STD-NASA-0004",
+        "STD-NASA-0005"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "与 GJB 1027A-2020、GSFC-STD-7000B 并称全球三大航天环境试验核心标杆。"
+    },
+    {
+      "kb_id": "STD-ECSS-0007",
+      "doc_number": "ECSS-E-ST-10-04C Rev.1",
+      "title_zh": "空间工程—空间环境",
+      "title_en": "Space engineering — Space environment",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "环境适应性与试验验证"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2020-06-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-ST-10-04C (2008)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/engineering/",
+      "scope_summary": "统一定义地球轨道及行星际重力场、磁场、中性大气、等离子体、高能粒子辐射、太阳电磁辐射与微流星体/空间碎片自然环境模型。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0005",
+        "STD-CN-GB-0005",
+        "STD-NASA-0015"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "任务剖面环境输入建模最完整的公开工程标准。"
+    },
+    {
+      "kb_id": "STD-ECSS-0008",
+      "doc_number": "ECSS-E-ST-20C Rev.2",
+      "title_zh": "空间工程—电气与电子",
+      "title_en": "Space engineering — Electrical and electronic",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "供配电与电装",
+        "电磁兼容（EMC/ESD）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.2",
+      "release_date": "2022-04-08",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-ST-20C Rev.1 (2019)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standard/ecss-e-st-20c-rev-2-electrical-and-electronic-8-april-2022/",
+      "scope_summary": "规范航天器供配电母线、一次/二次电源接口、电气隔离与接地、线束、EMC、射频系统及宇航电子通用设计要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0007",
+        "STD-CN-GB-0008",
+        "STD-NASA-0014"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "星载电子与电源单机电气接口设计顶层参考。"
+    },
+    {
+      "kb_id": "STD-ECSS-0009",
+      "doc_number": "ECSS-E-ST-20-40C",
+      "title_zh": "空间工程—ASIC、FPGA 与 IP 核工程",
+      "title_en": "Space engineering — ASIC, FPGA and IP Core engineering",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "软件与FPGA",
+        "元器件与材料工艺"
+      ],
+      "product_levels": [
+        "单机",
+        "模块/板卡",
+        "元器件/材料"
+      ],
+      "revision": "Issue C",
+      "release_date": "2023-10-11",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/list-of-published-ecss-standards-long/",
+      "scope_summary": "专门针对航天 ASIC/FPGA/IP 核的需求规格、RTL 编码风格、抗辐射加固（三模冗余/刷新）、静态时序分析与验证流程规范。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0008",
+        "STD-ECSS-0022"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "配套 ECSS-Q-ST-60-03C（产品保证）与 ECSS-E-HB-20-40A（抗辐射加固手册）使用。"
+    },
+    {
+      "kb_id": "STD-ECSS-0010",
+      "doc_number": "ECSS-E-ST-31C",
+      "title_zh": "空间工程—热控",
+      "title_en": "Space engineering — Thermal control",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "热控"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Issue C",
+      "release_date": "2008-11-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-30 Part 1A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standard/ecss-e-st-31c-thermal-control/",
+      "scope_summary": "规定航天器低温/常规/高温三个温区的结构热控设计、热不确定度裕度、热数学模型建立、制造与在轨热控验证要求。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0002",
+        "STD-CN-GB-0003"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "热控分系统与单机热设计裕度核心参考。"
+    },
+    {
+      "kb_id": "STD-ECSS-0011",
+      "doc_number": "ECSS-E-ST-32C Rev.1",
+      "title_zh": "空间工程—结构",
+      "title_en": "Space engineering — Structural general requirements",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "结构与机构"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2008-11-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-ST-32C (2008-07)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/engineering/",
+      "scope_summary": "规定航天器主/次结构刚度、强度、屈曲、疲劳、声振响应分析与结构验证通用工程要求。",
+      "cross_ref_ids": [
+        "STD-NASA-0008",
+        "STD-NASA-0009",
+        "STD-NASA-0011"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "常与 ECSS-E-ST-32-10C（结构安全系数）配套使用。"
+    },
+    {
+      "kb_id": "STD-ECSS-0012",
+      "doc_number": "ECSS-E-ST-33-01C Rev.2",
+      "title_zh": "空间工程—机构",
+      "title_en": "Space engineering — Mechanisms",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "结构与机构"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.2",
+      "release_date": "2019-03-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-ST-33-01C Rev.1",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/list-of-published-ecss-standards-long/",
+      "scope_summary": "规定航天活动机构的力/力矩裕度计算公式（含惯性/摩擦/弹性不确定度系数）、寿命试验倍率、热真空及防冷焊验证要求。",
+      "cross_ref_ids": [
+        "STD-NASA-0010",
+        "STD-CN-QJ-0003"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "欧洲航天机构驱动裕度公式在全球航天界广泛引用。"
+    },
+    {
+      "kb_id": "STD-ECSS-0013",
+      "doc_number": "ECSS-E-ST-40C",
+      "title_zh": "空间工程—软件",
+      "title_en": "Space engineering — Software",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "软件与FPGA"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "Issue C (含最新修订)",
+      "release_date": "2009-03-06",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-40 Part 1B/2B",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/list-of-published-ecss-standards-long/",
+      "scope_summary": "规定星载与地面空间软件需求基线、架构设计、编码实现、软件验证/确认（SVV）、交付验收与维护全生命周期工程要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0008",
+        "STD-CN-GJB-0009",
+        "STD-CN-GB-0011",
+        "STD-NASA-0003",
+        "STD-ECSS-0024"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "注意区分：ECSS-E-ST-40C 为软件工程，ECSS-E-ST-70C 为地面系统与运控。"
+    },
+    {
+      "kb_id": "STD-ECSS-0014",
+      "doc_number": "ECSS-E-ST-50-12C Rev.1",
+      "title_zh": "空间工程—SpaceWire 链路、节点、路由器与网络",
+      "title_en": "Space engineering — SpaceWire — Links, nodes, routers and networks",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "模块/板卡"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2019-05-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-ST-50-12C (2008)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/",
+      "scope_summary": "国际航天界最普及的星载中高速点对点/路由数据总线协议（2~400 Mbps），规范 LVDS 物理层、DS 编码、字符/交换/包层与虫洞路由。",
+      "cross_ref_ids": [
+        "STD-ECSS-0015",
+        "STD-CN-GB-0012",
+        "STD-CN-GB-0013"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "国内外星载有效载荷与综合电子高速互联事实国际标准。"
+    },
+    {
+      "kb_id": "STD-ECSS-0015",
+      "doc_number": "ECSS-E-ST-50-11C",
+      "title_zh": "空间工程—SpaceFibre 超高速串行链路",
+      "title_en": "Space engineering — SpaceFibre — Very high-speed serial link",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "模块/板卡"
+      ],
+      "revision": "Issue C",
+      "release_date": "2019-05-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/",
+      "scope_summary": "新一代多 Gbps 级星载高速串行总线协议（兼容 SpaceWire 包层），内置虚拟通道 QoS、确定性 FDIR 故障恢复与电/光双介质支持。",
+      "cross_ref_ids": [
+        "STD-ECSS-0014"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "高通量卫星、SAR/高光谱载荷星上高速传输演进协议。"
+    },
+    {
+      "kb_id": "STD-ECSS-0016",
+      "doc_number": "ECSS-E-ST-70-41C",
+      "title_zh": "空间工程—遥测与遥控包利用标准（PUS）",
+      "title_en": "Space engineering — Telemetry and telecommand packet utilization (PUS)",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议",
+        "地面支持与运控",
+        "软件与FPGA"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "地面/运控"
+      ],
+      "revision": "Issue C",
+      "release_date": "2016-04-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-E-70-41A",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/",
+      "scope_summary": "在 CCSDS 空间包协议（SPP）之上定义标准化星地测控应用层服务（如指令验证 ST[01]、管家遥测 ST[03]、事件报告 ST[05]、内存管理 ST[06]、星上时间调度 ST[11]）。",
+      "cross_ref_ids": [
+        "STD-CCSDS-0004",
+        "STD-CN-GB-0009",
+        "STD-CN-GB-0010"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "星务应用层测控协议设计的行业黄金参考，Rev.1 正在推进公评。"
+    },
+    {
+      "kb_id": "STD-ECSS-0017",
+      "doc_number": "ECSS-E-ST-80C",
+      "title_zh": "空间工程—空间系统全生命周期安全",
+      "title_en": "Space engineering — Security in space systems lifecycles",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "空间安全与碎片减缓",
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "地面/运控"
+      ],
+      "revision": "Issue C",
+      "release_date": "2024-07-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/list-of-published-ecss-standards-long/",
+      "scope_summary": "2024 年新发布，规范空间段与地面段全生命周期信息安全（Cybersecurity）风险评估、安全架构、加密密钥管理与安全验证。",
+      "cross_ref_ids": [
+        "STD-NASA-0021",
+        "STD-CCSDS-0006"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "与 NASA-STD-1006A 构成欧美航天信息安全核心双基准。"
+    },
+    {
+      "kb_id": "STD-ECSS-0018",
+      "doc_number": "ECSS-Q-ST-10C Rev.1",
+      "title_zh": "空间产品保证—产品保证管理",
+      "title_en": "Space product assurance — Product assurance management",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2016-03-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-Q-ST-10C (2009)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standards/active-standards/",
+      "scope_summary": "欧空局产品保证（PA）顶层大纲，统筹质量、可靠性、安全性、元器件、材料工艺与软件产品保证计划及关键项清单（CIL）管理。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0001",
+        "STD-ECSS-0019"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "可对应我国航天型号的“产品保证大纲”体系。"
+    },
+    {
+      "kb_id": "STD-ECSS-0019",
+      "doc_number": "ECSS-Q-ST-20C Rev.2",
+      "title_zh": "空间产品保证—质量保证",
+      "title_en": "Space product assurance — Quality assurance",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.2",
+      "release_date": "2018-02-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-Q-ST-20C Rev.1",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standard/ecss-q-st-20c-rev-2-quality-assurance-1-february-2018/",
+      "scope_summary": "规定航天产品制造、总装、测试、不合格品审理（NCR/NRB）、关键检查点（MIP/KIP）及交付数据包（EIDP）质量保证要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0001",
+        "STD-ECSS-0018"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "对标国内“归零/不合格品审理与数据包验收”机制。"
+    },
+    {
+      "kb_id": "STD-ECSS-0020",
+      "doc_number": "ECSS-Q-ST-30C Rev.1",
+      "title_zh": "空间产品保证—可信性（可靠性/可用性/维修性）",
+      "title_en": "Space product assurance — Dependability",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2017-02-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-Q-ST-30C (2009)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/list-of-published-ecss-standards-long/",
+      "scope_summary": "规定航天产品可靠性预计、FMECA、单点故障控制、最坏情况电路分析（WCCA）、元器件应力分析与 FDIR 架构验证。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0002",
+        "STD-CN-GJB-0004",
+        "STD-NASA-0016"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "注意：可靠性为 Q-ST-30C，勿与 E-ST-10-12C（辐射效应计算）混淆。"
+    },
+    {
+      "kb_id": "STD-ECSS-0021",
+      "doc_number": "ECSS-Q-ST-40C Rev.1",
+      "title_zh": "空间产品保证—安全性",
+      "title_en": "Space product assurance — Safety",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2017-02-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-Q-ST-40C (2009)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/list-of-published-ecss-standards-long/",
+      "scope_summary": "规定航天系统危险分析、故障容忍准则（单一故障不得导致严重/灾难后果、双故障不得导致灾难后果）与最小风险设计（DFMR）要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0003",
+        "STD-NASA-0011"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "与 GJB 900A-2012 安全性工程理念高度对应。"
+    },
+    {
+      "kb_id": "STD-ECSS-0022",
+      "doc_number": "ECSS-Q-ST-60-13C",
+      "title_zh": "空间产品保证—商用（COTS）EEE 元器件宇航应用要求",
+      "title_en": "Space product assurance — Commercial electrical, electronic and electromechanical (EEE) components",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "元器件与材料工艺"
+      ],
+      "product_levels": [
+        "单机",
+        "模块/板卡",
+        "元器件/材料"
+      ],
+      "revision": "Rev.2 (2025)",
+      "release_date": "2025-04-30",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-Q-ST-60-13C Rev.1",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/list-of-published-ecss-standards-long/",
+      "scope_summary": "2025 年最新修订版，专门规定商业航天/低轨星座采用工业级/汽车级/商用（COTS）元器件的筛选、批鉴定、抗辐射评估与批次控制要求。",
+      "cross_ref_ids": [
+        "STD-NASA-0013",
+        "STD-ECSS-0009"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "商业航天低成本高可靠 COTS 元器件选型与上星评估极高价值标准。"
+    },
+    {
+      "kb_id": "STD-ECSS-0023",
+      "doc_number": "ECSS-Q-ST-70-12C Rev.1",
+      "title_zh": "空间产品保证—印制电路板（PCB）设计规则",
+      "title_en": "Space product assurance — Design rules for printed circuit boards",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "工程技术标准",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "元器件与材料工艺",
+        "供配电与电装"
+      ],
+      "product_levels": [
+        "模块/板卡",
+        "单机"
+      ],
+      "revision": "Rev.1",
+      "release_date": "2025-04-30",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-Q-ST-70-12C (2014)",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/standard/ecss-q-st-70-12c-rev-1-design-rules-for-printed-circuit-boards-30-april-2025/",
+      "scope_summary": "2025-04-30 最新版，详细规定宇航刚性/刚挠结合 PCB 叠层、线宽线距、过孔焊盘环宽、热散热设计、爬电间隙与可制造性规则。",
+      "cross_ref_ids": [
+        "STD-NASA-0017",
+        "STD-NASA-0018"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "硬件 PCB Layout 工程师必查，配套 ECSS-Q-ST-70-60C Rev.1（PCB 鉴定与采购）使用。"
+    },
+    {
+      "kb_id": "STD-ECSS-0024",
+      "doc_number": "ECSS-Q-ST-80C",
+      "title_zh": "空间产品保证—软件产品保证",
+      "title_en": "Space product assurance — Software product assurance",
+      "agency_system": "ESA-ECSS",
+      "doc_type": "管理与质量保证",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "软件与FPGA",
+        "质量与六性（RAMS）"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "Issue C (含最新修订)",
+      "release_date": "2017-02-15",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ECSS-Q-80B",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ecss.nl/list-of-published-ecss-standards-long/",
+      "scope_summary": "规定空间软件关键度分级（A/B/C/D 级）、软件过程保证、静态/动态代码覆盖率指标及第三方独立软件验证要求。",
+      "cross_ref_ids": [
+        "STD-CN-GJB-0008",
+        "STD-NASA-0019",
+        "STD-ECSS-0013"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "与 ECSS-E-ST-40C 成对使用，对标 GJB 5000B 与 NASA-STD-8739.8B。"
+    },
+    {
+      "kb_id": "STD-CCSDS-0001",
+      "doc_number": "CCSDS 131.0-B-5",
+      "title_zh": "遥测（TM）同步与信道编码",
+      "title_en": "TM Synchronization and Channel Coding",
+      "agency_system": "CCSDS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "Blue Book Issue 5",
+      "release_date": "2023-09-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 CCSDS 131.0-B-4（ECSS 采标号 ECSS-E-AS-50-21C Rev.2）",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ccsds.org/publications/bluebooks/",
+      "scope_summary": "规定下行遥测帧同步字（ASM）、加扰及卷积码、RS 码、Turbo 码与 LDPC 前向纠错信道编码规范。",
+      "cross_ref_ids": [
+        "STD-CCSDS-0003",
+        "STD-CN-GB-0009"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "中国国家航天局（CNSA）同为 CCSDS 成员机构，星地遥测信道编码国际通用标准。"
+    },
+    {
+      "kb_id": "STD-CCSDS-0002",
+      "doc_number": "CCSDS 131.3-B-2",
+      "title_zh": "基于 ETSI DVB-S2 标准的空间链路协议",
+      "title_en": "CCSDS Space Link Protocols over ETSI DVB-S2 Standard",
+      "agency_system": "CCSDS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "Blue Book Issue 2",
+      "release_date": "2022-03-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 CCSDS 131.3-B-1",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ccsds.org/publications/bluebooks/",
+      "scope_summary": "规定高速对地数传任务使用 DVB-S2 调制编码承载 CCSDS 空间数据链路传输帧的适配规范。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0014",
+        "STD-CCSDS-0007"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "我国 2025 年发布的 GB/T 46724-2025 与本协议直接对标。"
+    },
+    {
+      "kb_id": "STD-CCSDS-0003",
+      "doc_number": "CCSDS 132.0-B-3",
+      "title_zh": "遥测（TM）空间数据链路协议",
+      "title_en": "TM Space Data Link Protocol",
+      "agency_system": "CCSDS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "地面/运控"
+      ],
+      "revision": "Blue Book Issue 3",
+      "release_date": "2021-10-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 CCSDS 132.0-B-2（ECSS 采标号 ECSS-E-AS-50-22C Rev.1）",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ccsds.org/publications/bluebooks/",
+      "scope_summary": "定义星地同步下行遥测传输帧结构、虚拟信道（VC）复用机制、帧计数与链路安全扩展接口。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0009",
+        "STD-CCSDS-0001",
+        "STD-CCSDS-0004"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "几乎所有现代卫星测控下行均遵循本协议或其 AOS/USLP 演进协议。"
+    },
+    {
+      "kb_id": "STD-CCSDS-0004",
+      "doc_number": "CCSDS 133.0-B-2",
+      "title_zh": "空间包协议（SPP）",
+      "title_en": "Space Packet Protocol",
+      "agency_system": "CCSDS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "测控通信与总线协议",
+        "软件与FPGA"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "Blue Book Issue 2",
+      "release_date": "2020-06-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 CCSDS 133.0-B-1",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ccsds.org/publications/bluebooks/",
+      "scope_summary": "定义全球航天通用的 6 字节主包头格式（版本号、包类型、APID 应用过程标识符、序列控制、包长），作为遥测遥控与星上载荷数据封装核心基石。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0009",
+        "STD-CN-GB-0010",
+        "STD-ECSS-0016"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "航天通信与星载软件最基础的端到端数据包格式协议，必读必背。"
+    },
+    {
+      "kb_id": "STD-CCSDS-0005",
+      "doc_number": "CCSDS 231.0-B-4",
+      "title_zh": "遥控（TC）同步与信道编码",
+      "title_en": "TC Synchronization and Channel Coding",
+      "agency_system": "CCSDS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "分系统",
+        "单机",
+        "地面/运控"
+      ],
+      "revision": "Blue Book Issue 4 Cor.1 (2026-07)",
+      "release_date": "2026-07-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 CCSDS 231.0-B-3（ECSS 采标号 ECSS-E-AS-50-24C Rev.1）",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ccsds.org/publications/allpubs/",
+      "scope_summary": "规定上行遥控 CLTU 结构、BCH 与短码 LDPC 信道编码、起始/结束序列与伪随机化机制，确保指令极低误接收率。",
+      "cross_ref_ids": [
+        "STD-CCSDS-0006",
+        "STD-CN-GB-0009"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "2026-07 发布最新技术勘误 Cor.1。"
+    },
+    {
+      "kb_id": "STD-CCSDS-0006",
+      "doc_number": "CCSDS 232.0-B-4",
+      "title_zh": "遥控（TC）空间数据链路协议",
+      "title_en": "TC Space Data Link Protocol",
+      "agency_system": "CCSDS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "地面/运控"
+      ],
+      "revision": "Blue Book Issue 4",
+      "release_date": "2021-10-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 CCSDS 232.0-B-3（ECSS 采标号 ECSS-E-AS-50-25C Rev.1）",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ccsds.org/publications/allpubs/",
+      "scope_summary": "定义地对星上行遥控传输帧格式、旁路/序列控制模式（配合 COP-1 CCSDS 232.1-B-2）与数据链路安全（SDLS）扩展。",
+      "cross_ref_ids": [
+        "STD-CCSDS-0005",
+        "STD-NASA-0021",
+        "STD-ECSS-0017"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "上行测控指令链路通用核心蓝皮书。"
+    },
+    {
+      "kb_id": "STD-CCSDS-0007",
+      "doc_number": "CCSDS 732.0-B-4",
+      "title_zh": "高级在轨系统（AOS）空间数据链路协议",
+      "title_en": "AOS Space Data Link Protocol",
+      "agency_system": "CCSDS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "地面/运控"
+      ],
+      "revision": "Blue Book Issue 4",
+      "release_date": "2021-10-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 CCSDS 732.0-B-3（ECSS 采标号 ECSS-E-AS-50-23C Rev.1）",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ccsds.org/publications/bluebooks/",
+      "scope_summary": "面向高速数传、多业务复用（图像/音频/包/比特流）与空间站/中继卫星的高级在轨数据链路协议。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0014",
+        "STD-CN-GB-0016",
+        "STD-CCSDS-0002"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "高速有效载荷数传主流链路协议（注：官网已有向 Issue 6 及 USLP 演进的更新趋势，查新时留意）。"
+    },
+    {
+      "kb_id": "STD-CCSDS-0008",
+      "doc_number": "CCSDS 734.2-B-1",
+      "title_zh": "CCSDS 束协议（Bundle Protocol / DTN）规范",
+      "title_en": "CCSDS Bundle Protocol Specification",
+      "agency_system": "CCSDS",
+      "doc_type": "通信与接口协议",
+      "scope_track": "领域细分",
+      "disciplines": [
+        "测控通信与总线协议"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "地面/运控"
+      ],
+      "revision": "Blue Book Issue 1",
+      "release_date": "2015-09-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "",
+      "compliance_level": "L1-公开全文",
+      "storage_mode": "官方公开在线/PDF直链",
+      "source_url": "https://ccsds.org/publications/bluebooks/",
+      "scope_summary": "定义面向星间网与深空大时延/间歇连通场景的存储-转发容延迟网络（DTN）束协议规范。",
+      "cross_ref_ids": [
+        "STD-CN-GB-0009"
+      ],
+      "priority_tier": "Tier3-扩展参考",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "深空探测及低轨星座星间路由组网前沿协议参考。"
+    },
+    {
+      "kb_id": "STD-ISO-0001",
+      "doc_number": "ISO 24113:2023",
+      "title_zh": "空间系统—空间碎片减缓要求",
+      "title_en": "Space systems — Space debris mitigation requirements",
+      "agency_system": "ISO-TC20",
+      "doc_type": "工程技术标准",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "空间安全与碎片减缓"
+      ],
+      "product_levels": [
+        "整星/飞行器"
+      ],
+      "revision": "4th Edition (2023)",
+      "release_date": "2023-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ISO 24113:2019（ECSS 采标号 ECSS-U-AS-10C）",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://committee.iso.org/committee/46614.html?view=catalogue&angularParam=p/0/u/1/w/0/d/0",
+      "scope_summary": "国际公认的空间碎片减缓顶层标准，规定航天器与末级火箭防意外释放、防解体、寿命末期钝化与离轨处置要求。",
+      "cross_ref_ids": [
+        "STD-NASA-0020",
+        "STD-ECSS-0017"
+      ],
+      "priority_tier": "Tier1-核心必查",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "ISO 版权付费标准，仅存元数据；详细工程实施细则可免费参考对标的 NASA-STD-8719.14C。"
+    },
+    {
+      "kb_id": "STD-ISO-0002",
+      "doc_number": "ISO 14300-1:2023",
+      "title_zh": "空间系统—项目管理",
+      "title_en": "Space systems — Programme management — Part 1: Structuring of a project",
+      "agency_system": "ISO-TC20",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统"
+      ],
+      "revision": "2023版",
+      "release_date": "2023-01-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "代替 ISO 14300-1:2011",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://committee.iso.org/committee/46614.html?view=catalogue&angularParam=p/0/u/1/w/0/d/0",
+      "scope_summary": "国际航天项目全生命周期组织架构、阶段划分与工作分解结构（WBS）通用管理框架。",
+      "cross_ref_ids": [
+        "STD-NASA-0001",
+        "STD-ECSS-0002",
+        "STD-CN-GJB-0001"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "ISO 版权付费标准，仅存公开元数据与对标索引。"
+    },
+    {
+      "kb_id": "STD-ISO-0003",
+      "doc_number": "ISO 16290",
+      "title_zh": "空间系统—技术成熟度等级（TRL）定义与评估准则",
+      "title_en": "Space systems — Definition of the Technology Readiness Levels (TRLs) and their criteria of assessment",
+      "agency_system": "ISO-TC20",
+      "doc_type": "管理与质量保证",
+      "scope_track": "通用基础",
+      "disciplines": [
+        "总体SE与项目管理"
+      ],
+      "product_levels": [
+        "整星/飞行器",
+        "分系统",
+        "单机"
+      ],
+      "revision": "2013版",
+      "release_date": "2013-10-01",
+      "lifecycle_status": "现行 Active",
+      "supersedes_ref": "ECSS 采标号 ECSS-E-AS-11C",
+      "compliance_level": "L2-付费或受限仅存索引",
+      "storage_mode": "仅公开元数据与摘要",
+      "source_url": "https://ecss.nl/standards/active-standards/engineering/",
+      "scope_summary": "定义空间技术 TRL 1~9 级（从基本原理观察到飞行验证成功）的量化成熟度评估准则，用于新技术上星风险把关。",
+      "cross_ref_ids": [
+        "STD-NASA-0001",
+        "STD-ECSS-0004"
+      ],
+      "priority_tier": "Tier2-专业常用",
+      "verified_status": "已核验",
+      "verified_by": "Antigravity-Init",
+      "last_checked_at": "2026-12-28",
+      "remarks": "ECSS 通过 ECSS-E-AS-11C 正式采用本标准。"
+    }
+  ]
+}

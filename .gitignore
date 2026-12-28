@@ -1,0 +1,17 @@
+# 防止误提交大体积或非公开 PDF / 敏感文件（L2/L3 防护红线）
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+!docs/templates/*.xlsx
+
+# Python / 系统临时文件
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.DS_Store
+Thumbs.db
+.env
+*.local

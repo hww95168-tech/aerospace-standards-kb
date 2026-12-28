@@ -1,0 +1,82 @@
+# 航天产品规范与技术标准云端知识库 — 统一受控词表（Taxonomy）
+# 说明：所有 data/standards_catalog.yaml 中的枚举字段必须严格匹配本文件定义，由 scripts/validate_and_export.py 自动校验。
+version: "1.0.0"
+primary_perspective: "China-First (以中国航天体系为主视角，横向对标国外与国际体系)"
+
+agency_systems:
+  # 中国航天主体系
+  - CN-GB          # 中国宇航国家标准（GB/T，SAC/TC425 归口为主）
+  - CN-GJB         # 中国国家军用标准（GJB，仅收录公网公开元数据与摘要）
+  - CN-QJ          # 中国航天行业标准（QJ，仅收录公网公开元数据与摘要）
+  - CN-TSTD        # 中国商业航天与宇航学会团体标准（T/CSA 等）
+  # 美国航天局与美系通用
+  - NASA-NTSS      # NASA 技术标准系统（NASA-STD / NASA-HDBK）
+  - NASA-NODIS     # NASA 在线指令系统（NPR / NPD / NID）
+  - NASA-Center    # NASA 中心级通用规范（如 GSFC-STD-7000 GEVS）
+  - US-MIL-IPC     # 美系军标/工业宇航标准（MIL-STD / IPC / ANSI-ESD）
+  # 欧空局体系
+  - ESA-ECSS       # 欧洲空间标准化合作组织（ECSS S/M/E/Q/U/I 分支）
+  - ESA-ESCC       # 欧洲空间元器件协调组织（ESCC EEE 规范）
+  # 跨机构国际协议与标准
+  - CCSDS          # 空间数据系统咨询委员会（Blue/Magenta/Green Books）
+  - ISO-TC20       # ISO 航空航天委员会（TC20/SC13 & SC14 空间系统标准）
+
+doc_types:
+  - 产品规范
+  - 通信与接口协议
+  - 工程技术标准
+  - 管理与质量保证
+  - 工程手册与指南
+
+# 先通用，再细分：scope_track 区分“通用基础包”与“专业细分包”
+scope_tracks:
+  - 通用基础        # 所有航天器/单机研制必查的顶层通用规范（总体/质量/试验/六性/基础工艺）
+  - 领域细分        # 面向特定分系统或专业方向的细化规范与协议
+
+disciplines:
+  - 总体SE与项目管理
+  - 质量与六性（RAMS）
+  - 环境适应性与试验验证
+  - 电磁兼容（EMC/ESD）
+  - 结构与机构
+  - 热控
+  - 供配电与电装
+  - 测控通信与总线协议
+  - 软件与FPGA
+  - 元器件与材料工艺
+  - 空间安全与碎片减缓
+  - 地面支持与运控
+
+product_levels:
+  - 整星/飞行器
+  - 分系统
+  - 单机
+  - 模块/板卡
+  - 元器件/材料
+  - 地面/运控
+
+lifecycle_statuses:
+  - 现行 Active
+  - 已修订 Revised
+  - 已废止 Superseded
+  - 草案 Draft
+
+# 合规分级硬红线（严禁在公有云仓库中出现 L3 涉密/受控文档）
+compliance_levels:
+  - L1-公开全文            # 官方公开可免费阅读或下载全文，允许关联官方公开链接或合法解析
+  - L2-付费或受限仅存索引   # 版权付费标准（ISO/IPC）或仅存公网公开题录/摘要的国军标/行标，严禁上传盗版/非公开PDF
+  # 注意：L3-涉密或出口管制 严禁出现在本公网仓库中，脚本遇到 L3 将直接报错拦截！
+
+storage_modes:
+  - 官方公开在线/PDF直链
+  - 仅公开元数据与摘要
+  - Markdown结构化已解析
+
+priority_tiers:
+  - Tier1-核心必查
+  - Tier2-专业常用
+  - Tier3-扩展参考
+
+verified_statuses:
+  - 已核验
+  - 待核验
