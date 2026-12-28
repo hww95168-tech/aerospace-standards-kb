@@ -1,0 +1,195 @@
+# 方案 A（GitHub + Google Drive/Sheets + NotebookLM）官方免登录公开全文 PDF 清单
+# 合规说明：
+# 1. 仅收录官方明示 Internet Public / Public Release 的 NASA（21 份）与 CCSDS 蓝皮书（8 份），共 29 份。
+# 2. ECSS 遵循官网许可协议，由团队在 ecss.nl 免费注册后一键下载官方 Zip 包放入 02_ESA_ECSS_公开标准/。
+# 3. 严禁将任何 PDF 直接提交至 Git 仓库（.gitignore 已屏蔽 *.pdf），仅保存在本地打包目录供上传 Google Drive / NotebookLM。
+
+version: "1.0.0"
+default_output_dir: "../aerospace-standards-pack"
+
+pdfs:
+  # ============================================================================
+  # 01_NASA_总体与项目管理（NODIS 公开指令，3 份）
+  # ============================================================================
+  - kb_id: "STD-NASA-0001"
+    folder: "01_NASA_总体与环境试验"
+    filename: "NPR-7120.5F_NASA航天计划与项目管理要求.pdf"
+    doc_number: "NPR 7120.5F"
+    url: "https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7120_005F_/N_PR_7120_005F_.pdf"
+
+  - kb_id: "STD-NASA-0002"
+    folder: "01_NASA_总体与环境试验"
+    filename: "NPR-7123.1D_NASA系统工程过程与要求.pdf"
+    doc_number: "NPR 7123.1D"
+    url: "https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7123_001D_/N_PR_7123_001D_.pdf"
+
+  - kb_id: "STD-NASA-0003"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NPR-7150.2D_NASA软件工程要求.pdf"
+    doc_number: "NPR 7150.2D"
+    url: "https://nodis3.gsfc.nasa.gov/npg_img/N_PR_7150_002D_/N_PR_7150_002D_.pdf"
+
+  # ============================================================================
+  # 01_NASA_总体与环境试验（GEVS / 7000 系列，4 份）
+  # ============================================================================
+  - kb_id: "STD-NASA-0004"
+    folder: "01_NASA_总体与环境试验"
+    filename: "GSFC-STD-7000B_GEVS通用环境验证标准.pdf"
+    doc_number: "GSFC-STD-7000B"
+    url: "https://standards.nasa.gov/system/files/tmp/GSFC-STD-7000B_Approved_Admn%20Ext.pdf"
+
+  - kb_id: "STD-NASA-0005"
+    folder: "01_NASA_总体与环境试验"
+    filename: "NASA-STD-7002B_有效载荷试验要求.pdf"
+    doc_number: "NASA-STD-7002B"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7002B-w-Change-1.pdf"
+
+  - kb_id: "STD-NASA-0006"
+    folder: "01_NASA_总体与环境试验"
+    filename: "NASA-STD-7001C_2026有效载荷振动与声学试验准则.pdf"
+    doc_number: "NASA-STD-7001C"
+    url: "https://standards.nasa.gov/system/files/tmp/NASA-STD-7001C%20%20-%20Final%207-14-2026.pdf"
+
+  - kb_id: "STD-NASA-0007"
+    folder: "01_NASA_总体与环境试验"
+    filename: "NASA-STD-7009B_模型与仿真标准.pdf"
+    doc_number: "NASA-STD-7009B"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/B/1/NASA-STD-7009B-Final-3-5-2024.pdf"
+
+  # ============================================================================
+  # 02_NASA_结构工艺软件与安全（4000 / 5000 / 6000 / 8000 / 1000 系列，14 份）
+  # ============================================================================
+  - kb_id: "STD-NASA-0008"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-5001B_航天硬件结构设计与试验安全系数.pdf"
+    doc_number: "NASA-STD-5001B"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/B-w/CHANGE-3/3/2022-10-24-NASA-STD-5001B-w-Change-3-Approved.pdf"
+
+  - kb_id: "STD-NASA-0009"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-5002B_2026航天器与有效载荷载荷分析标准.pdf"
+    doc_number: "NASA-STD-5002B"
+    url: "https://standards.nasa.gov/system/files/tmp/Final%20Approved%20NASA-STD-5002_REV%20B%20-%2003-10-2026.pdf"
+
+  - kb_id: "STD-NASA-0010"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-5017B_航天机构设计与研制要求.pdf"
+    doc_number: "NASA-STD-5017B"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/B//2022-12-06-NASA-STD-5017B-Approved.pdf"
+
+  - kb_id: "STD-NASA-0011"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-5019A_航天硬件断裂控制要求.pdf"
+    doc_number: "NASA-STD-5019A"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/w/CHANGE-4/4/NASA-STD-5019A-w-Change-4-Revalidated-2025-09-05.pdf"
+
+  - kb_id: "STD-NASA-0012"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-5005D_地面支持设备GSE设计与制造标准.pdf"
+    doc_number: "NASA-STD-5005D"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/D-w/CHANGE-2/1/2024-09-30-NASA-STD-5005D_Revalidation-Change-2.pdf"
+
+  - kb_id: "STD-NASA-0013"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-6016C_航天器标准材料与工艺要求.pdf"
+    doc_number: "NASA-STD-6016C"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/C-w/Change-1/1/2023-11-15-NASA-STD-6016C-w-Chg-1-Final_0.pdf"
+
+  - kb_id: "STD-NASA-0014"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-4003A_2026复审航天器电搭接标准.pdf"
+    doc_number: "NASA-STD-4003A"
+    url: "https://standards.nasa.gov/system/files/tmp/NASA-STD-4003A_w-Change%201%20-%20Revalidated%2003-13-2026.pdf"
+
+  - kb_id: "STD-NASA-0015"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-HDBK-4002B_空间充放电效应缓解指南.pdf"
+    doc_number: "NASA-HDBK-4002B"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/2022-06-07-NASA-HDBK-4002B-Approved.pdf"
+
+  - kb_id: "STD-NASA-0016"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-8729.1A_航天与支持系统可靠性与维修性标准.pdf"
+    doc_number: "NASA-STD-8729.1A"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/A/0/nasa-std-87291a.pdf"
+
+  - kb_id: "STD-NASA-0017"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-8739.1B_电子装联高分子聚合物涂覆加固工艺.pdf"
+    doc_number: "NASA-STD-8739.1B"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/B/2/nasa-std-87391B-Change-2.pdf"
+
+  - kb_id: "STD-NASA-0018"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-8739.6B_NASA制造工艺与ESD控制实施要求.pdf"
+    doc_number: "NASA-STD-8739.6B"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/B/0/nasa-std-87396b.pdf"
+
+  - kb_id: "STD-NASA-0019"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-8739.8B_软件保证与软件安全标准.pdf"
+    doc_number: "NASA-STD-8739.8B"
+    url: "https://standards.nasa.gov/system/files/tmp/NASA-STD-87398%20REV%20B.pdf"
+
+  - kb_id: "STD-NASA-0020"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-8719.14C_限制轨道碎片过程标准.pdf"
+    doc_number: "NASA-STD-8719.14C"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/C/0/nasa-std-871914c.pdf"
+
+  - kb_id: "STD-NASA-0021"
+    folder: "02_NASA_结构工艺软件与安全"
+    filename: "NASA-STD-1006A_空间系统保护标准.pdf"
+    doc_number: "NASA-STD-1006A"
+    url: "https://standards.nasa.gov/sites/default/files/standards/NASA/A/0/2022-07-15-NASA-STD-1006A-Approved.pdf"
+
+  # ============================================================================
+  # 03_CCSDS_空间数据与通信协议蓝皮书（8 份）
+  # ============================================================================
+  - kb_id: "STD-CCSDS-0001"
+    folder: "03_CCSDS_空间数据协议"
+    filename: "CCSDS-131.0-B-5_遥测TM同步与信道编码.pdf"
+    doc_number: "CCSDS 131.0-B-5"
+    url: "https://ccsds.org/Pubs/131x0b5.pdf"
+
+  - kb_id: "STD-CCSDS-0002"
+    folder: "03_CCSDS_空间数据协议"
+    filename: "CCSDS-131.3-B-2_基于DVB-S2的空间链路协议.pdf"
+    doc_number: "CCSDS 131.3-B-2"
+    url: "https://ccsds.org/Pubs/131x3b2e1.pdf"
+
+  - kb_id: "STD-CCSDS-0003"
+    folder: "03_CCSDS_空间数据协议"
+    filename: "CCSDS-132.0-B-3_遥测TM空间数据链路协议.pdf"
+    doc_number: "CCSDS 132.0-B-3"
+    url: "https://ccsds.org/Pubs/132x0b3.pdf"
+
+  - kb_id: "STD-CCSDS-0004"
+    folder: "03_CCSDS_空间数据协议"
+    filename: "CCSDS-133.0-B-2_空间包协议SPP.pdf"
+    doc_number: "CCSDS 133.0-B-2"
+    url: "https://ccsds.org/Pubs/133x0b2e2.pdf"
+
+  - kb_id: "STD-CCSDS-0005"
+    folder: "03_CCSDS_空间数据协议"
+    filename: "CCSDS-231.0-B-4_遥控TC同步与信道编码.pdf"
+    doc_number: "CCSDS 231.0-B-4"
+    url: "https://ccsds.org/Pubs/231x0b4e1.pdf"
+
+  - kb_id: "STD-CCSDS-0006"
+    folder: "03_CCSDS_空间数据协议"
+    filename: "CCSDS-232.0-B-4_遥控TC空间数据链路协议.pdf"
+    doc_number: "CCSDS 232.0-B-4"
+    url: "https://ccsds.org/Pubs/232x0b4e1c1.pdf"
+
+  - kb_id: "STD-CCSDS-0007"
+    folder: "03_CCSDS_空间数据协议"
+    filename: "CCSDS-732.0-B-4_高级在轨系统AOS空间数据链路协议.pdf"
+    doc_number: "CCSDS 732.0-B-4"
+    url: "https://ccsds.org/Pubs/732x0b4.pdf"
+
+  - kb_id: "STD-CCSDS-0008"
+    folder: "03_CCSDS_空间数据协议"
+    filename: "CCSDS-734.2-B-1_束协议BundleProtocol_DTN.pdf"
+    doc_number: "CCSDS 734.2-B-1"
+    url: "https://ccsds.org/Pubs/734x2b1.pdf"

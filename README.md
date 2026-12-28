@@ -68,3 +68,10 @@ python3 scripts/validate_and_export.py
 ```bash
 python3 scripts/check_links.py --timeout 10
 ```
+
+### 4. 一键拉取官方公开全文 PDF 并生成 Drive / NotebookLM 导入包（方案 A）
+```bash
+python3 scripts/fetch_public_pdfs.py --out ../aerospace-standards-pack
+```
+脚本将仅从 NASA 与 CCSDS 官方公开直链并发下载 29 份核心全文 PDF（自动校验 `%PDF-` 文件头与 SHA-256），并与总览目录、中国主视角对标表、Google Sheets 导入 CSV 及交互看板一起整理至独立打包目录（不会污染 Git 仓库）。
+
