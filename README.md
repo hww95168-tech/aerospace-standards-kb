@@ -7,6 +7,7 @@
 
 ## 快速导航
 
+- 🧭 **交互式检索与跨体系对标看板（离线单文件可直接浏览器打开）**：[docs/explorer.html](docs/explorer.html)
 - 📊 **自动生成总表与统计**：[data/exports/CATALOG_SUMMARY.md](data/exports/CATALOG_SUMMARY.md)
 - 🇨🇳↔🌐 **中国主视角跨体系对标矩阵**：[docs/cross_system_mapping.md](docs/cross_system_mapping.md)
 - 🔗 **四大体系官方公开检索源登记簿**：[docs/official_sources.md](docs/official_sources.md)

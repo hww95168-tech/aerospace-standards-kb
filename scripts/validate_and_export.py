@@ -331,6 +331,17 @@ def main() -> int:
     export_json(standards, EXPORT_DIR / "standards_catalog.json")
     export_markdown_summary(standards, EXPORT_DIR / "CATALOG_SUMMARY.md")
 
+    # 若交互式看板模板存在，则自动重建离线单文件看板 docs/explorer.html
+    template_path = ROOT_DIR / "scripts" / "explorer_template.html"
+    if template_path.exists():
+        from build_explorer import REPO_OUT_PATH, build_html
+
+        REPO_OUT_PATH.write_text(
+            build_html(template_path.read_text(encoding="utf-8"), standards, standalone_theme=True),
+            encoding="utf-8",
+        )
+        print(f"已同步更新交互看板：\n  - {REPO_OUT_PATH}")
+
     print(f"ALL CHECKS PASSED! 共校验并通过 {len(standards)} 项标准。")
     print(f"已导出：\n  - {EXPORT_DIR / 'standards_catalog.csv'}\n  - {EXPORT_DIR / 'standards_catalog.json'}\n  - {EXPORT_DIR / 'CATALOG_SUMMARY.md'}")
     return 0

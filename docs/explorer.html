@@ -1,0 +1,1629 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>航天产品规范与技术标准云端知识库 — 交互式检索看板</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style id="standalone-theme">
+    :root {
+      --background: #f8fafc;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #f1f5f9;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --placeholder: #94a3b8;
+      --code-foreground: #1e293b;
+      --primary: #0f4c81;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --link: #0369a1;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+      --chart-1: #0f4c81;
+      --chart-2: #0284c7;
+      --chart-3: #0d9488;
+      --chart-4: #475569;
+      --chart-5: #d97706;
+      --chart-6: #2563eb;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --content: #0f172a;
+        --card: #111827;
+        --sidebar: #0f172a;
+        --border: #1e293b;
+        --card-border: #1f2937;
+        --foreground: #f1f5f9;
+        --muted-foreground: #94a3b8;
+        --placeholder: #64748b;
+        --code-foreground: #e2e8f0;
+        --primary: #38bdf8;
+        --primary-foreground: #082f49;
+        --secondary: #1e293b;
+        --secondary-foreground: #e2e8f0;
+        --link: #38bdf8;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+        --chart-1: #38bdf8;
+        --chart-2: #60a5fa;
+        --chart-3: #2dd4bf;
+        --chart-4: #94a3b8;
+        --chart-5: #fbbf24;
+        --chart-6: #818cf8;
+      }
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .badge-cn {
+      background: color-mix(in srgb, var(--chart-1) 14%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--chart-1) 35%, transparent);
+    }
+    .badge-nasa {
+      background: color-mix(in srgb, var(--chart-2) 14%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--chart-2) 35%, transparent);
+    }
+    .badge-ecss {
+      background: color-mix(in srgb, var(--chart-3) 14%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--chart-3) 35%, transparent);
+    }
+    .badge-intl {
+      background: color-mix(in srgb, var(--chart-4) 14%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--chart-4) 35%, transparent);
+    }
+    .badge-l1 {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
+    }
+    .badge-l2 {
+      background: color-mix(in srgb, var(--warning) 14%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 32%, transparent);
+    }
+    .pill-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .china-accent-col {
+      border-left: 3px solid var(--primary);
+    }
+    .drawer-enter {
+      animation: slideIn 180ms ease-out forwards;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(24px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .toast-enter {
+      animation: fadeUp 180ms ease-out forwards;
+    }
+    @keyframes fadeUp {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen m-0 p-0">
+
+  <!-- Main Container -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-5 lg:px-6 py-4 sm:py-5 pb-24 space-y-4">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[var(--border)]">
+      <div class="flex items-start gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-lg bg-[var(--card)] border border-[var(--border)] flex items-center justify-center shrink-0 text-[var(--primary)]">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <ellipse cx="12" cy="12" rx="10" ry="4.5" transform="rotate(-28 12 12)"></ellipse>
+            <circle cx="19.2" cy="7.9" r="1.4" fill="currentColor"></circle>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight text-[var(--foreground)] truncate">
+            航天产品规范与技术标准云端知识库
+          </h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">
+            中国航天主视角（GJB / QJ / GB-T）· 横向对标 NASA / ESA-ECSS / CCSDS-ISO · 仅收录公网公开信息（L1/L2）
+          </p>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-export-all-csv" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] transition-colors cursor-pointer">
+          导出全量 CSV
+        </button>
+        <button id="btn-open-workbench-top" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition-opacity cursor-pointer flex items-center gap-1.5">
+          <span>标准集工作台</span>
+          <span id="top-selected-badge" class="px-1.5 py-0.5 rounded text-xs bg-black/20 tabular-nums">0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3" aria-label="核心统计指标">
+      <button type="button" data-kpi-action="reset" class="text-left p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+        <div class="text-xs text-[var(--muted-foreground)]">已核验标准基线</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpi-total" class="text-xl font-semibold tabular-nums text-[var(--foreground)]">0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">项（通用 <span id="kpi-general" class="tabular-nums">0</span> / 细分 <span id="kpi-domain" class="tabular-nums">0</span>）</span>
+        </div>
+      </button>
+
+      <button type="button" data-kpi-action="china" class="text-left p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+        <div class="text-xs text-[var(--muted-foreground)]">中国航天主基准</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpi-china" class="text-xl font-semibold tabular-nums text-[var(--foreground)]">0</span>
+          <span id="kpi-china-sub" class="text-xs text-[var(--muted-foreground)] truncate">GB/T · GJB · QJ</span>
+        </div>
+      </button>
+
+      <button type="button" data-kpi-action="foreign" class="text-left p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+        <div class="text-xs text-[var(--muted-foreground)]">国外与国际对标</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpi-foreign" class="text-xl font-semibold tabular-nums text-[var(--foreground)]">0</span>
+          <span id="kpi-foreign-sub" class="text-xs text-[var(--muted-foreground)] truncate">NASA · ECSS · CCSDS/ISO</span>
+        </div>
+      </button>
+
+      <button type="button" data-kpi-action="l1" class="text-left p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] transition-colors cursor-pointer">
+        <div class="text-xs text-[var(--muted-foreground)]">L1 公开全文直链</div>
+        <div class="mt-1 flex items-baseline gap-1.5">
+          <span id="kpi-l1" class="text-xl font-semibold tabular-nums text-[var(--success)]">0</span>
+          <span class="text-xs text-[var(--muted-foreground)]">L2 索引 <span id="kpi-l2" class="tabular-nums">0</span> · L3 涉密 0</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Primary Tabs -->
+    <nav class="flex items-center gap-1 overflow-x-auto whitespace-nowrap border-b border-[var(--border)]" role="tablist" aria-label="视图切换">
+      <button type="button" role="tab" data-tab="explorer" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors cursor-pointer">
+        标准多维检索 <span id="tab-count-explorer" class="ml-1 text-xs text-[var(--muted-foreground)] tabular-nums"></span>
+      </button>
+      <button type="button" role="tab" data-tab="mapping" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors cursor-pointer">
+        中国主视角跨体系对标 <span class="ml-1 text-xs text-[var(--muted-foreground)] tabular-nums">(14专题)</span>
+      </button>
+      <button type="button" role="tab" data-tab="insights" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors cursor-pointer">
+        体系分布与近期更新
+      </button>
+      <button type="button" role="tab" data-tab="workbench" class="tab-btn px-3.5 py-2.5 text-xs sm:text-sm font-medium border-b-2 transition-colors cursor-pointer">
+        已选标准集与需求分解 <span id="tab-count-workbench" class="ml-1 px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] tabular-nums">0</span>
+      </button>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: MULTI-DIMENSIONAL EXPLORER -->
+    <!-- =================================================================== -->
+    <section id="panel-explorer" class="tab-panel space-y-3">
+      <!-- Search & Primary Controls -->
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2">
+          <div class="relative flex-1 min-w-0">
+            <svg class="w-4 h-4 text-[var(--muted-foreground)] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="search-input" type="text" placeholder="检索标准号、中英文全称、摘要或备注（如 GJB 1027A / 热真空 / SpaceWire / COTS）..."
+              class="w-full pl-9 pr-8 py-2 text-xs sm:text-sm rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+            <button id="btn-clear-search" type="button" title="清空关键词" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer px-1">✕</button>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <!-- Track segmented toggle -->
+            <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs" role="group" aria-label="轨道筛选">
+              <button type="button" data-track="" class="track-btn px-2.5 py-1.5 rounded transition-colors cursor-pointer">全部</button>
+              <button type="button" data-track="通用基础" class="track-btn px-2.5 py-1.5 rounded transition-colors cursor-pointer">通用基础</button>
+              <button type="button" data-track="领域细分" class="track-btn px-2.5 py-1.5 rounded transition-colors cursor-pointer">领域细分</button>
+            </div>
+
+            <!-- Mobile Filter Drawer Toggle -->
+            <button id="btn-toggle-filters" type="button" class="sm:hidden px-2.5 py-1.5 text-xs rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] flex items-center gap-1 cursor-pointer">
+              <span>筛选</span>
+              <span id="mobile-filter-count" class="hidden px-1.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] text-xs tabular-nums">0</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Secondary Filters (always visible on sm+, toggled on mobile) -->
+        <div id="secondary-filters" class="hidden sm:block space-y-2.5 pt-2 border-t border-[var(--card-border)]">
+          <!-- Agency Group Pills -->
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="text-[var(--muted-foreground)] mr-1">体系视角：</span>
+            <button type="button" data-agency-group="" class="agency-pill px-2.5 py-1 rounded-md border border-[var(--border)] transition-colors cursor-pointer">全部体系</button>
+            <button type="button" data-agency-group="CN" class="agency-pill px-2.5 py-1 rounded-md border border-[var(--border)] transition-colors cursor-pointer">中国航天 (28)</button>
+            <button type="button" data-agency-group="NASA" class="agency-pill px-2.5 py-1 rounded-md border border-[var(--border)] transition-colors cursor-pointer">NASA (21)</button>
+            <button type="button" data-agency-group="ESA" class="agency-pill px-2.5 py-1 rounded-md border border-[var(--border)] transition-colors cursor-pointer">ESA / ECSS (24)</button>
+            <button type="button" data-agency-group="INTL" class="agency-pill px-2.5 py-1 rounded-md border border-[var(--border)] transition-colors cursor-pointer">CCSDS / ISO (11)</button>
+          </div>
+
+          <!-- Fine-Grained Selects -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 text-xs">
+            <select id="filter-agency-sub" aria-label="细分标准体系" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="">全部子体系</option>
+            </select>
+            <select id="filter-discipline" aria-label="航天专业域" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="">全部专业域 (12)</option>
+            </select>
+            <select id="filter-level" aria-label="适用产品层级" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="">全部产品层级</option>
+            </select>
+            <select id="filter-compliance" aria-label="合规分级" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="">全部合规分级</option>
+              <option value="L1-公开全文">L1-公开全文</option>
+              <option value="L2-付费或受限仅存索引">L2-仅存公开索引</option>
+            </select>
+            <select id="filter-priority" aria-label="推荐级" class="w-full px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+              <option value="">全部推荐级</option>
+              <option value="Tier1-核心必查">Tier1-核心必查</option>
+              <option value="Tier2-专业常用">Tier2-专业常用</option>
+              <option value="Tier3-扩展参考">Tier3-扩展参考</option>
+            </select>
+          </div>
+
+          <!-- Engineering Presets + Reset -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[var(--muted-foreground)]">工程快捷视图：</span>
+              <button type="button" data-preset="general-t1" class="preset-btn px-2 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">通用必查基线</button>
+              <button type="button" data-preset="env-test" class="preset-btn px-2 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">环境试验专题</button>
+              <button type="button" data-preset="comm-bus" class="preset-btn px-2 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">测控通信与总线</button>
+              <button type="button" data-preset="sw-cots" class="preset-btn px-2 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">软件/FPGA/COTS</button>
+              <button type="button" data-preset="recent-2024" class="preset-btn px-2 py-1 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">2024–2026 新版</button>
+            </div>
+            <button id="btn-reset-filters" type="button" class="text-[var(--link)] hover:underline cursor-pointer">重置全部筛选</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Toolbar -->
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs px-0.5">
+        <div class="flex items-center gap-3">
+          <span class="text-[var(--muted-foreground)]">
+            命中 <strong id="result-count" class="text-[var(--foreground)] tabular-nums">0</strong> / <span id="total-count-inline" class="tabular-nums">0</span> 项标准
+          </span>
+          <button id="btn-select-filtered" type="button" class="text-[var(--link)] hover:underline cursor-pointer">
+            全选当前结果
+          </button>
+          <button id="btn-unselect-filtered" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:underline cursor-pointer">
+            取消当前已选
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="sort-select" class="text-[var(--muted-foreground)]">排序：</label>
+          <select id="sort-select" class="px-2 py-1 rounded bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] text-xs">
+            <option value="china_first">中国主视角（默认）</option>
+            <option value="date_desc">发布/复审日期最新</option>
+            <option value="tier_first">推荐级 Tier1 优先</option>
+            <option value="doc_asc">按标准编号 A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Standard Cards List -->
+      <div id="standards-list" class="space-y-2"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden p-10 rounded-lg bg-[var(--card)] border border-[var(--border)] text-center space-y-2">
+        <div class="text-sm font-medium text-[var(--foreground)]">未检索到符合条件的标准</div>
+        <p class="text-xs text-[var(--muted-foreground)]">可尝试缩短关键词、放宽体系或专业域筛选条件。</p>
+        <button id="btn-empty-reset" type="button" class="mt-2 px-3 py-1.5 text-xs rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">重置全部筛选</button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: CHINA-FIRST CROSS-SYSTEM MAPPING MATRIX -->
+    <!-- =================================================================== -->
+    <section id="panel-mapping" class="tab-panel hidden space-y-3">
+      <div class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="space-y-0.5">
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">中国航天主视角 · 跨体系标准对标矩阵</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            以中国航天（GJB / QJ / GB-T）为第一基准列，横向对照 NASA、ESA/ECSS 与 CCSDS/ISO。点击任意标准卡片可查看详情或一键整组选入标准集。
+          </p>
+        </div>
+        <div class="inline-flex rounded-md border border-[var(--border)] bg-[var(--background)] p-0.5 text-xs shrink-0 self-start">
+          <button type="button" data-map-filter="all" class="map-filter-btn px-2.5 py-1.5 rounded cursor-pointer">全部 (14)</button>
+          <button type="button" data-map-filter="通用基础" class="map-filter-btn px-2.5 py-1.5 rounded cursor-pointer">通用基础 (7)</button>
+          <button type="button" data-map-filter="领域细分" class="map-filter-btn px-2.5 py-1.5 rounded cursor-pointer">细分专业 (7)</button>
+        </div>
+      </div>
+
+      <div id="mapping-container" class="space-y-3"></div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: INSIGHTS & RECENT UPDATES -->
+    <!-- =================================================================== -->
+    <section id="panel-insights" class="tab-panel hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+        <!-- Agency breakdown -->
+        <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">按机构与标准体系分布</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">点击条形跳转检索</span>
+          </div>
+          <div id="chart-agencies" class="space-y-2"></div>
+        </div>
+
+        <!-- Discipline breakdown -->
+        <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">按航天专业域覆盖频次（多标签）</h2>
+            <span class="text-xs text-[var(--muted-foreground)]">点击专业域筛选</span>
+          </div>
+          <div id="chart-disciplines" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- Recent 2024-2026 updates -->
+      <div class="p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">2024–2026 年最新发布 / 复审重点标准速览</h2>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">特别提示关注已替代旧版的最新现行国标与国际标准（如 GB/T 34515-2026 代替 2017 版、NASA-STD-7001C 等）。</p>
+          </div>
+          <button id="btn-select-recent" type="button" class="px-2.5 py-1.5 text-xs rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">
+            全部加入标准集
+          </button>
+        </div>
+        <div id="recent-updates-list" class="grid grid-cols-1 md:grid-cols-2 gap-2"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 4: SELECTED STANDARDS WORKBENCH & PROMPT GENERATOR -->
+    <!-- =================================================================== -->
+    <section id="panel-workbench" class="tab-panel hidden space-y-3">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+        <!-- Left: Selected list -->
+        <div class="lg:col-span-5 p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">
+              已选标准集（<span id="wb-count" class="tabular-nums">0</span> 项）
+            </h2>
+            <div class="flex items-center gap-2 text-xs">
+              <button id="btn-wb-load-baseline" type="button" class="text-[var(--link)] hover:underline cursor-pointer">载入通用必查基线</button>
+              <button id="btn-wb-clear" type="button" class="text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">清空</button>
+            </div>
+          </div>
+          <div id="wb-selected-list" class="space-y-1.5 max-h-[520px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- Right: One-click Copy / Prompt Builder -->
+        <div class="lg:col-span-7 p-4 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-sm font-semibold text-[var(--foreground)]">一键复制与产品需求分解联动</h2>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <button id="btn-copy-md" type="button" class="px-2.5 py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">
+                复制 Markdown 标准集
+              </button>
+              <button id="btn-copy-prompt" type="button" class="px-2.5 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">
+                复制需求分解 Prompt
+              </button>
+              <button id="btn-export-selected-csv" type="button" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+                导出所选 CSV
+              </button>
+            </div>
+          </div>
+
+          <!-- Optional target product inputs to customize the prompt -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <label class="space-y-1 block">
+              <span class="text-[var(--muted-foreground)]">目标产品与层级（自动填入 Prompt）</span>
+              <input id="wb-product-name" type="text" value="某低轨商业卫星星载电子单机（单机级）"
+                class="w-full px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+            <label class="space-y-1 block">
+              <span class="text-[var(--muted-foreground)]">任务剖面与约束（可选）</span>
+              <input id="wb-mission-profile" type="text" value="LEO 500km、在轨寿命 5 年、商业航天适度裁剪"
+                class="w-full px-2.5 py-1.5 rounded-md bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none focus:border-[var(--primary)]" />
+            </label>
+          </div>
+
+          <!-- Preview Mode Switcher -->
+          <div class="flex items-center gap-2 text-xs border-b border-[var(--card-border)] pb-2">
+            <button type="button" data-preview="prompt" class="wb-preview-btn px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer">预览：需求分解 Prompt</button>
+            <button type="button" data-preview="markdown" class="wb-preview-btn px-2.5 py-1 rounded border border-[var(--border)] cursor-pointer">预览：Markdown 标准清单</button>
+          </div>
+
+          <pre id="wb-output-preview" class="p-3 rounded-md bg-[var(--background)] border border-[var(--border)] text-xs font-mono text-[var(--code-foreground)] whitespace-pre-wrap break-words max-h-[380px] overflow-y-auto leading-relaxed"></pre>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Floating Bottom Selection Bar (Visible on Tabs 1–3 when >=1 item selected) -->
+  <div id="floating-bar" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-30 w-[calc(100%-1.5rem)] max-w-4xl px-3.5 py-2.5 rounded-xl bg-[var(--card)] border border-[var(--border)] shadow-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div class="flex items-center gap-2">
+      <span class="px-2 py-0.5 rounded-full bg-[var(--primary)] text-[var(--primary-foreground)] font-medium tabular-nums">已选 <span id="float-count">0</span> 项</span>
+      <span id="float-split" class="text-[var(--muted-foreground)] hidden sm:inline"></span>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button id="btn-float-copy-md" type="button" class="px-2.5 py-1.5 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer">复制标准集</button>
+      <button id="btn-float-copy-prompt" type="button" class="px-2.5 py-1.5 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">复制需求分解 Prompt</button>
+      <button id="btn-float-workbench" type="button" class="px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">打开工作台</button>
+      <button id="btn-float-clear" type="button" class="px-2 py-1.5 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer">清空</button>
+    </div>
+  </div>
+
+  <!-- Slide-Over Detail Drawer (Responsive Sheet on Mobile) -->
+  <div id="detail-backdrop" class="hidden fixed inset-0 z-40 bg-black/45 flex justify-end" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div id="detail-drawer" class="drawer-enter w-full sm:max-w-xl h-full bg-[var(--card)] border-l border-[var(--border)] flex flex-col overflow-hidden">
+      <div class="px-4 py-3 border-b border-[var(--border)] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="btn-close-drawer" type="button" class="px-2 py-1 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer shrink-0">← 返回</button>
+          <span id="drawer-kbid" class="text-xs font-mono text-[var(--muted-foreground)] truncate"></span>
+        </div>
+        <div id="drawer-compliance-slot" class="shrink-0"></div>
+      </div>
+
+      <div id="drawer-body" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs sm:text-sm"></div>
+
+      <div class="px-4 py-3 border-t border-[var(--border)] bg-[var(--background)] flex items-center justify-between gap-2 text-xs">
+        <button id="btn-drawer-toggle-select" type="button" class="px-3 py-2 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--secondary)] font-medium cursor-pointer">
+          + 选入标准集
+        </button>
+        <a id="btn-drawer-open-source" href="#" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-medium inline-flex items-center gap-1">
+          <span>访问官方检索页</span>
+          <span>↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-4 right-4 z-50 px-3.5 py-2 rounded-lg bg-[var(--card)] border border-[var(--primary)] text-xs font-medium text-[var(--foreground)] shadow-lg toast-enter"></div>
+
+  <script>
+    // Verified 84-standard SSOT dataset injected from data/exports/standards_catalog.json
+    const STANDARDS = [{"kb_id":"STD-CN-GJB-0001","doc_number":"GJB 9001C-2017","title_zh":"质量管理体系要求","title_en":"Quality management systems requirements","agency_system":"CN-GJB","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）","总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2017版","release_date":"2017-05-18","lifecycle_status":"现行 Active","supersedes_ref":"代替 GJB 9001B-2009","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"我国军工与航天研制单位质量管理体系顶层规范，规定产品要求评审、设计开发控制、技术状态管理、六性融入与供方管控通用要求。","cross_ref_ids":["STD-ECSS-0018","STD-ECSS-0019","STD-NASA-0001"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"航天型号承研必备质量体系顶层标准，仅收录公开题录与通用管理要点。"},{"kb_id":"STD-CN-GJB-0002","doc_number":"GJB 450B-2021","title_zh":"装备可靠性工作通用要求","title_en":"General requirements for materiel reliability program","agency_system":"CN-GJB","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2021版","release_date":"2021-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 GJB 450A-2004","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"装备与航天产品可靠性工作大纲，涵盖可靠性建模、分配、预计、FMECA、FTA、降额设计、可靠性增长与鉴定验收试验要求。","cross_ref_ids":["STD-NASA-0016","STD-ECSS-0020"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"原 GJB 450A-2004 已升版为 GJB 450B-2021；发布日仅公开年份按 01-01 占位。"},{"kb_id":"STD-CN-GJB-0003","doc_number":"GJB 900A-2012","title_zh":"系统安全性通用大纲","title_en":"General program for system safety","agency_system":"CN-GJB","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2012版","release_date":"2012-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 GJB 900-1990","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"系统安全性工程通用大纲，规范危险识别、危险风险评估矩阵、安全设计准则（如禁止单一故障导致灾难后果）与安全性验证。","cross_ref_ids":["STD-ECSS-0021","STD-NASA-0019"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"六性核心标准之一；发布日仅公开年份按 01-01 占位。"},{"kb_id":"STD-CN-GJB-0004","doc_number":"GJB 2547A-2012","title_zh":"装备测试性大纲","title_en":"Materiel testability program","agency_system":"CN-GJB","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2012版","release_date":"2012-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 GJB 2547-1995","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"规定故障检测率（FDR）、故障隔离率（FIR）、虚警率（FAR）及机内测试（BIT）等测试性设计与验证工作项目。","cross_ref_ids":["STD-ECSS-0020","STD-NASA-0016"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"支撑航天器在轨 FDIR（故障检测、隔离与恢复）设计。"},{"kb_id":"STD-CN-GJB-0005","doc_number":"GJB 4239-2001","title_zh":"装备环境工程通用要求","title_en":"General requirements for materiel environmental engineering","agency_system":"CN-GJB","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["环境适应性与试验验证","质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2001版","release_date":"2001-01-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"定义装备全寿命周期环境适应性工程工作项目，指导环境剖面剪裁、环境适应性设计与环境试验大纲编制。","cross_ref_ids":["STD-ECSS-0007","STD-NASA-0004"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"六性中“环境适应性”的顶层工作要求。"},{"kb_id":"STD-CN-GJB-0006","doc_number":"GJB 1027A-2020","title_zh":"运载器、上面级和航天器试验要求","title_en":"Test requirements for launch, upper-stage, and space vehicles","agency_system":"CN-GJB","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["环境适应性与试验验证","总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2020版","release_date":"2020-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 GJB 1027A-2005","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"我国航天器与运载器环境与功能试验的纲领性规范，涵盖研制、鉴定、验收、准鉴定级力学/热真空/老炼/EMC 等全套试验项目与量级剪裁准则。","cross_ref_ids":["STD-CN-GB-0001","STD-NASA-0004","STD-NASA-0005","STD-ECSS-0006"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"对标美军标 MIL-STD-1540 / SMC-S-016 及 NASA GEVS、ECSS-E-ST-10-03C，航天试验验证必查总纲。"},{"kb_id":"STD-CN-GJB-0007","doc_number":"GJB 151B-2013","title_zh":"军用设备和分系统电磁发射和敏感度要求与测量","title_en":"Electromagnetic emission and susceptibility requirements and measurements for military equipment and subsystems","agency_system":"CN-GJB","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["电磁兼容（EMC/ESD）","环境适应性与试验验证"],"product_levels":["分系统","单机"],"revision":"2013版","release_date":"2013-07-10","lifecycle_status":"现行 Active","supersedes_ref":"代替 GJB 151A-1997 与 GJB 152A-1997","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"统一规定空间系统等平台的 CE/CS/RE/RS 传导与辐射电磁发射和敏感度限值及测量配置（如 LISN、2m 电源线暴露与直接数据判据）。","cross_ref_ids":["STD-NASA-0014","STD-ECSS-0008"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"航天电子单机 EMC 设计与摸底/鉴定试验核心依据，包含空间系统平台适用矩阵。"},{"kb_id":"STD-CN-GJB-0008","doc_number":"GJB 5000B-2021","title_zh":"军用软件能力成熟度模型","title_en":"Capability maturity model for military software","agency_system":"CN-GJB","doc_type":"管理与质量保证","scope_track":"领域细分","disciplines":["软件与FPGA","质量与六性（RAMS）"],"product_levels":["分系统","单机","地面/运控"],"revision":"2021版","release_date":"2021-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 GJB 5000A-2008","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"规范星载/箭载及地面测控软件研发过程域、需求工程、验证确认、配置管理与软件质量保证能力成熟度等级。","cross_ref_ids":["STD-NASA-0003","STD-ECSS-0013","STD-ECSS-0024"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"军用/航天嵌入式软件过程管理基准，配套 GJB 438C-2021 文档规范。"},{"kb_id":"STD-CN-GJB-0009","doc_number":"GJB 438C-2021","title_zh":"军用软件开发文档通用要求","title_en":"General requirements for military software development documentation","agency_system":"CN-GJB","doc_type":"产品规范","scope_track":"领域细分","disciplines":["软件与FPGA"],"product_levels":["分系统","单机","地面/运控"],"revision":"2021版","release_date":"2021-12-30","lifecycle_status":"现行 Active","supersedes_ref":"代替 GJB 438B-2009","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"规定软件研制任务书、软件需求规格说明（SRS）、接口需求/设计说明（IRS/IDD）、软件设计说明（SDD）及测试文档的完整结构与编制要求。","cross_ref_ids":["STD-NASA-0003","STD-ECSS-0013"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2022-03-01 实施；软件需求分解与交付文档模板核心依据。"},{"kb_id":"STD-CN-QJ-0001","doc_number":"QJ 2850A-2011","title_zh":"航天产品多余物预防和控制","title_en":"Prevention and control of foreign objects in aerospace products","agency_system":"CN-QJ","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）","元器件与材料工艺"],"product_levels":["整星/飞行器","分系统","单机","模块/板卡"],"revision":"2011版","release_date":"2011-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 QJ 2850-1996","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"航天产品设计、工艺、总装、试验全过程多余物（FOD）定义、分级预防、目视/射线/PIND 检查与清理控制要求。","cross_ref_ids":["STD-CN-GB-0007","STD-NASA-0018"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"与公开国标 GB/T 40539-2021 配套参考，多余物控制为中国航天高可靠红线要求。"},{"kb_id":"STD-CN-QJ-0002","doc_number":"QJ 1693-1989","title_zh":"电子元器件防静电要求","title_en":"Electrostatic discharge protection requirements for electronic components","agency_system":"CN-QJ","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["电磁兼容（EMC/ESD）","元器件与材料工艺"],"product_levels":["单机","模块/板卡","元器件/材料"],"revision":"1989版","release_date":"1989-01-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"航天电子元器件与装联全过程防静电（ESD）工作区、接地、包装、转运与人员防护基本要求。","cross_ref_ids":["STD-NASA-0018","STD-ECSS-0008"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"航天电子生产装配线经典 ESD 基础标准，建议同时对照 NASA-STD-8739.6B / ANSI/ESD S20.20。"},{"kb_id":"STD-CN-QJ-0003","doc_number":"QJ 2630.5-1998","title_zh":"卫星组件空间环境试验方法 真空冷焊试验","title_en":"Space environment test methods for satellite components - Vacuum cold welding test","agency_system":"CN-QJ","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["环境适应性与试验验证","结构与机构"],"product_levels":["单机","模块/板卡"],"revision":"1998版","release_date":"1998-08-30","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://std.samr.gov.cn/","scope_summary":"规定卫星活动组件及接触副在高真空条件下的冷焊倾向试验设备、条件记录与结果判定方法。","cross_ref_ids":["STD-CN-GB-0005","STD-NASA-0010","STD-ECSS-0012"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"属于 QJ 2630 卫星组件空间环境试验方法系列标准之一。"},{"kb_id":"STD-CN-GB-0001","doc_number":"GB/T 42863-2023","title_zh":"航天器通用试验方法","title_en":"General test methods for spacecraft","agency_system":"CN-GB","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["环境适应性与试验验证"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2023版","release_date":"2023-01-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=203AC5678702A3696CD53F843EA9C3B1","scope_summary":"采用国际标准（ISO）转化的我国航天器通用试验方法国家标准，适用于商业航天与民用航天器试验体系建设与项目裁剪。","cross_ref_ids":["STD-CN-GJB-0006","STD-NASA-0004","STD-ECSS-0006"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"标注“采”（采用国际标准），官网公开题录与现行状态，全文需通过正规渠道获取。"},{"kb_id":"STD-CN-GB-0002","doc_number":"GB/T 34515-2026","title_zh":"航天器热平衡试验方法","title_en":"Thermal balance test method for spacecraft","agency_system":"CN-GB","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["环境适应性与试验验证","热控"],"product_levels":["整星/飞行器","分系统"],"revision":"2026版","release_date":"2026-04-30","lifecycle_status":"现行 Active","supersedes_ref":"代替 GB/T 34515-2017（已废止）","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=B4DD2016022168C9F77C2D27507CDEAD","scope_summary":"最新修订版航天器热平衡试验方法国标（2026-08-01 实施），规范热控模型修正、外热流模拟与热平衡工况验证流程。","cross_ref_ids":["STD-CN-GB-0003","STD-ECSS-0010","STD-NASA-0004"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"注意：旧版 GB/T 34515-2017 已废止，请使用 2026 新版！"},{"kb_id":"STD-CN-GB-0003","doc_number":"GB/T 34522-2017","title_zh":"航天器热真空试验方法","title_en":"Thermal vacuum test method for spacecraft","agency_system":"CN-GB","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["环境适应性与试验验证","热控"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2017版","release_date":"2017-01-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=676D22B079B710E5211DA5837754582B","scope_summary":"规定航天器及组件在真空、高低温循环环境下的热真空试验条件、温度驻留、功能测试与合格判据，支持国家标准全文公开免费下载。","cross_ref_ids":["STD-CN-GJB-0006","STD-NASA-0004","STD-ECSS-0006"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"官网支持在线预览与下载。"},{"kb_id":"STD-CN-GB-0004","doc_number":"GB/T 47271-2026","title_zh":"航天器声试验方法","title_en":"Acoustic test method for spacecraft","agency_system":"CN-GB","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["环境适应性与试验验证","结构与机构"],"product_levels":["整星/飞行器","分系统"],"revision":"2026版","release_date":"2026-03-31","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/nd?no=2721","scope_summary":"2026 年新发布实施（2026-07-01）的航天器混响声场声试验国家标准，用于考核发射段高强度噪声激励下的结构与单机响应。","cross_ref_ids":["STD-NASA-0006","STD-ECSS-0006"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"可直接对标 2026 年最新修订的 NASA-STD-7001C 有效载荷振声试验准则。"},{"kb_id":"STD-CN-GB-0005","doc_number":"GB/T 46189-2025","title_zh":"空间环境 航天器组件空间环境效应地面模拟试验通用要求","title_en":"Space environment—General requirements of ground simulation tests for space environmental effects on spacecraft components","agency_system":"CN-GB","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["环境适应性与试验验证","元器件与材料工艺"],"product_levels":["单机","模块/板卡","元器件/材料"],"revision":"2025版","release_date":"2025-10-05","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2D58E4E5F395FC80879D520F009B76D5","scope_summary":"规范航天器组件级辐射、原子氧、空间充放电、微流星体等空间环境效应地面模拟试验通用技术要求。","cross_ref_ids":["STD-CN-GB-0006","STD-ECSS-0007","STD-NASA-0015"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2025 年最新发布的组件级空间环境效应地面模拟国标。"},{"kb_id":"STD-CN-GB-0006","doc_number":"GB/T 41543-2022","title_zh":"空间环境 航天材料空间环境效应模拟试验通用规范","title_en":"Space environment—General principles and criteria of space environmental effect simulation tests for aerospace materials","agency_system":"CN-GB","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["元器件与材料工艺","环境适应性与试验验证"],"product_levels":["元器件/材料"],"revision":"2022版","release_date":"2022-01-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2E47384D501BEB36C01B03DDBE5F3053","scope_summary":"规定航天用材料在真空出气、紫外/带电粒子辐照、原子氧与热循环等空间环境效应模拟试验中的通用原则与评价准则。","cross_ref_ids":["STD-NASA-0013","STD-ECSS-0007"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"航天材料选型与空间环境适用性评价核心国标。"},{"kb_id":"STD-CN-GB-0007","doc_number":"GB/T 40539-2021","title_zh":"航天器多余物预防和控制要求","title_en":"Requirements for prevention and control of foreign object debris on spacecraft","agency_system":"CN-GB","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）","元器件与材料工艺"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2021版","release_date":"2021-01-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/","scope_summary":"明确航天器多余物（FOD）定义及从设计防引入、工艺管控、总装防遗留到检测验证的全流程控制要求。","cross_ref_ids":["STD-CN-QJ-0001","STD-NASA-0018"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"商业航天与通用航天器可直接引用的公开国家标准版多余物控制规范。"},{"kb_id":"STD-CN-GB-0008","doc_number":"GB/T 6494-2017","title_zh":"航天用太阳电池电性能测试方法","title_en":"Measurement method for electrical characteristics of aerospace solar cells","agency_system":"CN-GB","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["供配电与电装"],"product_levels":["分系统","元器件/材料"],"revision":"2017版","release_date":"2017-01-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=2B4971032BCF499BC0A91573726A38A1","scope_summary":"规范航天太阳电池在 AM0 光谱条件下的伏安特性、开路电压、短路电流与最大功率点电性能测试方法。","cross_ref_ids":["STD-ECSS-0008"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"供配电分系统太阳电池阵设计检验基础标准。"},{"kb_id":"STD-CN-GB-0009","doc_number":"GB/T 42037-2022","title_zh":"空间数据与信息传输系统 参考体系架构","title_en":"Space data and information transfer systems—Reference architecture","agency_system":"CN-GB","doc_type":"通信与接口协议","scope_track":"通用基础","disciplines":["测控通信与总线协议","总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","地面/运控"],"revision":"2022版","release_date":"2022-10-12","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=465F227536D3E4DD4142FB9BDE1A9DDA","scope_summary":"建立我国空间数据与信息传输系统顶层参考架构，统一星地链路、星间链路、星载数据流与地面运控交互的协议分层视图。","cross_ref_ids":["STD-CCSDS-0003","STD-CCSDS-0004","STD-ECSS-0016"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"SAC/TC425 空间数据与信息传输系列国标的顶层架构入口。"},{"kb_id":"STD-CN-GB-0010","doc_number":"GB/T 46525-2025","title_zh":"空间数据与信息传输系统 航天器信息系统业务和协议体系结构","title_en":"Space data and information transfer systems—Spacecraft onboard information system service and protocol architecture","agency_system":"CN-GB","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议","软件与FPGA"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2025版","release_date":"2025-10-31","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=87D810A9877C7FF25A874AD7DA5DBB3E","scope_summary":"定义航天器星载信息系统分层业务与协议栈架构，支撑星载数据管理（OBDH）与载荷即插即用互联设计。","cross_ref_ids":["STD-CN-GB-0011","STD-CCSDS-0004","STD-ECSS-0016"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2025 年最新发布的星载信息系统架构国标，对标 CCSDS SOIS 与 ECSS 航电架构。"},{"kb_id":"STD-CN-GB-0011","doc_number":"GB/T 43374-2023","title_zh":"空间数据与信息传输系统 航天器信息系统软件体系结构","title_en":"Space data and information transfer systems—Spacecraft information system software architecture","agency_system":"CN-GB","doc_type":"产品规范","scope_track":"领域细分","disciplines":["软件与FPGA","测控通信与总线协议"],"product_levels":["分系统","单机"],"revision":"2023版","release_date":"2023-11-27","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=6A9CF5FAA252A647C186A9355394D947","scope_summary":"规定航天器星载信息系统分层软件架构、中间件接口与服务抽象模型，指导星载嵌入式软件模块化复用设计。","cross_ref_ids":["STD-CN-GJB-0008","STD-ECSS-0013","STD-NASA-0003"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"适用于星务计算机及载荷嵌入式软件架构设计。"},{"kb_id":"STD-CN-GB-0012","doc_number":"GB/T 43669-2024","title_zh":"空间数据与信息传输系统 航天器1553B总线通信协议","title_en":"Space data and information transfer systems—1553B data bus communication protocol for spacecraft","agency_system":"CN-GB","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议","供配电与电装"],"product_levels":["分系统","单机","模块/板卡"],"revision":"2024版","release_date":"2024-03-15","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=4E956798E7798BCD8C88455686117E43","scope_summary":"规定航天器星载 MIL-STD-1553B 总线 BC/RT 调度、子地址分配、时间同步与冗余容错通信协议要求。","cross_ref_ids":["STD-CN-GB-0013","STD-ECSS-0014"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"高可靠星载低速控制总线（1553B）最新国标。"},{"kb_id":"STD-CN-GB-0013","doc_number":"GB/T 43671-2024","title_zh":"空间数据与信息传输系统 航天器CAN总线通信协议","title_en":"Space data and information transfer systems—CAN data bus communication protocol for spacecraft","agency_system":"CN-GB","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议","供配电与电装"],"product_levels":["分系统","单机","模块/板卡"],"revision":"2024版","release_date":"2024-03-15","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=941B1766F534DFC864D744634A485E38","scope_summary":"规定航天器星载 CAN 总线物理层、帧标识仲裁、双总线冗余切换、故障隔离与业务传输协议，广泛用于商业小卫星与单机互联。","cross_ref_ids":["STD-CN-GB-0012","STD-ECSS-0014"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2024-07-01 实施，微小卫星/商业卫星星载控制总线必查规范。"},{"kb_id":"STD-CN-GB-0014","doc_number":"GB/T 46724-2025","title_zh":"空间数据与信息传输系统 DVB-S2标准承载空间数据链路协议","title_en":"Space data and information transfer systems—Space data link protocols over ETSI DVB-S2 standard","agency_system":"CN-GB","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["分系统","单机","地面/运控"],"revision":"2025版","release_date":"2025-12-02","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=27218ADFDD8249107FAD7B67F915C90F","scope_summary":"规范高速数传链路利用 ETSI DVB-S2 自适应编码调制（ACM/VCM）承载 CCSDS 空间数据链路帧的适配协议。","cross_ref_ids":["STD-CCSDS-0002","STD-CCSDS-0007"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"直接对标 CCSDS 131.3-B-2，遥感/宽带卫星高速数传设计重点参考。"},{"kb_id":"STD-CN-GB-0015","doc_number":"GB/T 43372-2023","title_zh":"空间数据与信息传输系统 深空光通信物理层","title_en":"Space data and information transfer systems—Deep space optical communications physical layer","agency_system":"CN-GB","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["分系统","单机"],"revision":"2023版","release_date":"2023-11-27","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=9704A45FD39E16077355295FE360F050","scope_summary":"规定深空激光通信光波长、脉冲位置调制（PPM）及物理层光信号参数规范。","cross_ref_ids":["STD-CN-GB-0009"],"priority_tier":"Tier3-扩展参考","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"激光通信载荷与深空链路拓展参考标准。"},{"kb_id":"STD-CN-GB-0016","doc_number":"GB/T 43424-2023","title_zh":"空间数据与信息传输系统 运载火箭/航天器图像通信要求","title_en":"Space data and information transfer systems—Requirement for launch vehicle/spacecraft image communications","agency_system":"CN-GB","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["分系统","单机"],"revision":"2023版","release_date":"2023-11-27","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=CB1C674AE34F91493F3C78D27C02A50A","scope_summary":"规定运载火箭与航天器遥测监视图像压缩、封包及空间链路传输通信要求。","cross_ref_ids":["STD-CCSDS-0003","STD-CCSDS-0007"],"priority_tier":"Tier3-扩展参考","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"光学载荷与工程监视相机数传协议参考。"},{"kb_id":"STD-NASA-0001","doc_number":"NPR 7120.5F","title_zh":"NASA 航天计划与项目管理要求","title_en":"NASA Space Flight Program and Project Management Requirements","agency_system":"NASA-NODIS","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["总体SE与项目管理"],"product_levels":["整星/飞行器","分系统"],"revision":"Rev.F w/Change 4","release_date":"2021-08-03","lifecycle_status":"现行 Active","supersedes_ref":"代替 NPR 7120.5E（最新临时指令 NID 7120.148）","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://nodis3.gsfc.nasa.gov/displayDir.cfm?t=NPR&c=7120&s=5E","scope_summary":"定义 NASA 航天项目全寿命周期阶段划分（Pre-Phase A 至 Phase F）、关键评审节点（SRR/PDR/CDR/TRR/FRR）与基线治理要求。","cross_ref_ids":["STD-CN-GJB-0001","STD-ECSS-0002","STD-ISO-0002"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"NASA 航天项目管理总纲，需同步关注官方页面提示的临时指令 NID 7120.148。"},{"kb_id":"STD-NASA-0002","doc_number":"NPR 7123.1C","title_zh":"NASA 系统工程过程与要求","title_en":"NASA Systems Engineering Processes and Requirements","agency_system":"NASA-NODIS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.C","release_date":"2020-02-14","lifecycle_status":"现行 Active","supersedes_ref":"代替 NPR 7123.1B","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://nodis3.gsfc.nasa.gov/displayAll.cfm?Internal_ID=N_PR_7123_0001_&page_name=ALL","scope_summary":"建立 NASA 17 项系统工程核心技术过程（利益相关方期望、需求分解、逻辑分解、设计方案、实现、集成、验证、确认与技术管理）。","cross_ref_ids":["STD-ECSS-0004","STD-CN-GJB-0001"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"正向需求分解与系统工程方法论的权威工程范本。"},{"kb_id":"STD-NASA-0003","doc_number":"NPR 7150.2C","title_zh":"NASA 软件工程要求","title_en":"NASA Software Engineering Requirements","agency_system":"NASA-NODIS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["软件与FPGA"],"product_levels":["分系统","单机","地面/运控"],"revision":"Rev.C","release_date":"2019-08-02","lifecycle_status":"现行 Active","supersedes_ref":"代替 NPR 7150.2B","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://nodis3.gsfc.nasa.gov/","scope_summary":"按软件安全关键等级（Class A~F）定义星载与地面软件需求管理、设计、编码、静态分析、验证与配置管理要求。","cross_ref_ids":["STD-CN-GJB-0008","STD-CN-GJB-0009","STD-ECSS-0013","STD-NASA-0019"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"常与 NASA-STD-8739.8B 软件保证标准联合使用。"},{"kb_id":"STD-NASA-0004","doc_number":"GSFC-STD-7000B","title_zh":"通用环境验证标准（GEVS）","title_en":"General Environmental Verification Standard (GEVS) for GSFC Flight Programs and Projects","agency_system":"NASA-Center","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["环境适应性与试验验证","结构与机构","热控","电磁兼容（EMC/ESD）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.B","release_date":"2021-04-28","lifecycle_status":"现行 Active","supersedes_ref":"代替 GSFC-STD-7000A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/GSFC/GSFC-STD-7000","scope_summary":"全球商业航天与微小卫星最常用的环境验证工程圣经，给出具体的通用随机振动谱（14.1 Grms 验收/鉴定准则）、冲击、热真空循环、热平衡与 EMC 验证要求。","cross_ref_ids":["STD-CN-GJB-0006","STD-CN-GB-0001","STD-CN-GB-0003","STD-ECSS-0006"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2026-04-24 行政延期有效，全公开免费 PDF，定量试验量级表格极其清晰。"},{"kb_id":"STD-NASA-0005","doc_number":"NASA-STD-7002B","title_zh":"有效载荷试验要求","title_en":"Payload Test Requirements","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["环境适应性与试验验证"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.B w/Change 1","release_date":"2018-06-06","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-7002A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/all-standards","scope_summary":"NASA 局级有效载荷鉴定、准鉴定（Protoflight）与验收试验矩阵规范，定义试验余量因子与剪裁审批规则。","cross_ref_ids":["STD-CN-GJB-0006","STD-NASA-0004","STD-ECSS-0006"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"与 GSFC-STD-7000B 互为补充，给出全 NASA 统一的 Protoflight 试验矩阵。"},{"kb_id":"STD-NASA-0006","doc_number":"NASA-STD-7001C","title_zh":"有效载荷振动与声学试验准则","title_en":"Payload Vibroacoustic Test Criteria","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["环境适应性与试验验证","结构与机构"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.C","release_date":"2026-07-14","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-7001B","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-7001","scope_summary":"2026 年最新修订版，规定 A/B/C 类有效载荷（D 类作指南）声学与随机振动试验量级、试验因子、持续时间及力限振动控制方法。","cross_ref_ids":["STD-CN-GB-0004","STD-CN-GJB-0006","STD-ECSS-0006"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2026-07-14 批准生效，公开免费下载。"},{"kb_id":"STD-NASA-0007","doc_number":"NASA-STD-7009B","title_zh":"模型与仿真标准","title_en":"Standard for Models and Simulations","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["总体SE与项目管理","环境适应性与试验验证"],"product_levels":["整星/飞行器","分系统"],"revision":"Rev.B","release_date":"2024-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-7009A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/all-standards","scope_summary":"规定用于航天关键工程决策的数值仿真模型的可信度评估（CAS）、校核验证与确认（VV&A）及不确定度量化要求。","cross_ref_ids":["STD-ECSS-0005"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"MBSE 与有限元/热分析仿真可信度评审核心参考标准。"},{"kb_id":"STD-NASA-0008","doc_number":"NASA-STD-5001B","title_zh":"航天硬件结构设计与试验安全系数","title_en":"Structural Design and Test Factors of Safety for Spaceflight Hardware","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["结构与机构"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.B w/Change 3","release_date":"2022-10-24","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-5001A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-5001","scope_summary":"明确金属、复合材料、压力容器、紧固件及玻璃等航天结构的最小屈服/极限安全系数、静力试验因子与疲劳寿命因子。","cross_ref_ids":["STD-ECSS-0011","STD-NASA-0009"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"结构强度设计与安全裕度计算必查基准。"},{"kb_id":"STD-NASA-0009","doc_number":"NASA-STD-5002B","title_zh":"航天器与有效载荷载荷分析标准","title_en":"Load Analyses of Spacecraft and Payloads","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["结构与机构"],"product_levels":["整星/飞行器","分系统"],"revision":"Rev.B","release_date":"2026-03-10","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-5002A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-5002","scope_summary":"2026 年最新修订版，规定发射段星箭耦合载荷分析（CLA）、有限元模型相关性与设计极限载荷确定方法。","cross_ref_ids":["STD-NASA-0008","STD-ECSS-0011"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2026-03-10 批准生效，公开免费下载。"},{"kb_id":"STD-NASA-0010","doc_number":"NASA-STD-5017B","title_zh":"航天机构设计与研制要求","title_en":"Design and Development Requirements for Mechanisms","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["结构与机构"],"product_levels":["分系统","单机"],"revision":"Rev.B","release_date":"2022-12-06","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-5017A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/all-standards","scope_summary":"规定展开机构、压紧释放、驱动电机与轴承润滑的力矩裕度因子、寿命试验系数、真空摩擦学与防卡死设计准则。","cross_ref_ids":["STD-ECSS-0012","STD-CN-QJ-0003"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"机构类产品（太阳翼展开/天线指向/解锁分离）必查规范。"},{"kb_id":"STD-NASA-0011","doc_number":"NASA-STD-5019A","title_zh":"航天硬件断裂控制要求","title_en":"Fracture Control Requirements for Spaceflight Hardware","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["结构与机构","质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.A w/Change 4","release_date":"2016-02-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-5019","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-5019","scope_summary":"规定断裂关键件识别、损伤容限分析、无损检测（NDE）与安全寿命验证要求，防止灾难性结构断裂失效。","cross_ref_ids":["STD-NASA-0008","STD-ECSS-0011"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"载人航天及压力容器/高危承力件必查规范。"},{"kb_id":"STD-NASA-0012","doc_number":"NASA-STD-5005D","title_zh":"地面支持设备（GSE）设计与制造标准","title_en":"Standard for the Design and Fabrication of Ground Support Equipment","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["地面支持与运控","结构与机构"],"product_levels":["地面/运控"],"revision":"Rev.D w/Change 2","release_date":"2024-09-30","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-5005C","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-5005","scope_summary":"规定总装吊装工装、运输包装箱及测试地面支持设备（GSE）的安全系数、防误操作与可靠性制造要求。","cross_ref_ids":["STD-ECSS-0016"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2024-09-30 复审有效，涵盖机械与电气 GSE 设计规范。"},{"kb_id":"STD-NASA-0013","doc_number":"NASA-STD-6016C","title_zh":"航天器标准材料与工艺要求","title_en":"Standard Materials and Processes Requirements for Spacecraft","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["元器件与材料工艺"],"product_levels":["整星/飞行器","分系统","单机","元器件/材料"],"revision":"Rev.C w/Change 2","release_date":"2021-09-30","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-6016B","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-6016","scope_summary":"规定航天器金属/非金属材料选型、真空出气（TML≤1.0%, CVCM≤0.1%）、应力腐蚀防护、禁限用材料（纯锡须/锌/镉）及工艺评定要求。","cross_ref_ids":["STD-CN-GB-0006","STD-ECSS-0023"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"航天材料与工艺（M&P）核心总纲，公开免费下载。"},{"kb_id":"STD-NASA-0014","doc_number":"NASA-STD-4003A","title_zh":"航天器与飞行设备电搭接标准","title_en":"Electrical Bonding for NASA Launch Vehicles, Spacecraft, Payloads, and Flight Equipment","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["电磁兼容（EMC/ESD）","供配电与电装"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.A w/Change 1 (Revalidated 2026)","release_date":"2026-03-13","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-4003","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-4003","scope_summary":"分类规定结构搭接、射频屏蔽搭接、防静电/雷击搭接的直流阻抗限值与接触面处理要求（禁用镁合金作主回流路径等）。","cross_ref_ids":["STD-CN-GJB-0007","STD-ECSS-0008"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2026-03-13 复审确认现行有效，电装与机箱接地设计必查。"},{"kb_id":"STD-NASA-0015","doc_number":"NASA-HDBK-4002B","title_zh":"空间充放电效应缓解指南","title_en":"Mitigating In-Space Charging Effects—A Guideline","agency_system":"NASA-NTSS","doc_type":"工程手册与指南","scope_track":"领域细分","disciplines":["电磁兼容（EMC/ESD）","环境适应性与试验验证"],"product_levels":["整星/飞行器","单机","元器件/材料"],"revision":"Rev.B","release_date":"2022-06-07","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-HDBK-4002A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/all-standards","scope_summary":"详述轨道等离子体表面充电与高能电子深层介质充电防护设计指南、接地泄放电阻取值与试验方法。","cross_ref_ids":["STD-CN-GB-0005","STD-ECSS-0007"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"GEO/MEO 及极轨卫星充放电防护权威工程手册。"},{"kb_id":"STD-NASA-0016","doc_number":"NASA-STD-8729.1A","title_zh":"航天与支持系统可靠性与维修性（R&M）标准","title_en":"NASA Reliability and Maintainability (R&M) Standard for Spaceflight and Support Systems","agency_system":"NASA-NTSS","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.A","release_date":"2017-06-13","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-8729.1","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-87291","scope_summary":"OSMA 强制标准，规定航天系统全寿命周期可靠性与维修性目标分解、冗余容错、FMEA、单点故障评审与 R&M 验证策略。","cross_ref_ids":["STD-CN-GJB-0002","STD-CN-GJB-0004","STD-ECSS-0020"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"对标我国 GJB 450B-2021 与欧空局 ECSS-Q-ST-30C。"},{"kb_id":"STD-NASA-0017","doc_number":"NASA-STD-8739.1B","title_zh":"电子装联高分子聚合物应用工艺标准","title_en":"Workmanship Standard for Polymeric Application on Electronic Assemblies","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["元器件与材料工艺","供配电与电装"],"product_levels":["单机","模块/板卡"],"revision":"Rev.B w/Change 2","release_date":"2021-10-04","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-8739.1A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-87391","scope_summary":"规定航天印制板组件加固胶（Staking）、三防敷形涂覆（Conformal Coating）、粘接与灌封工艺质量验收准则。","cross_ref_ids":["STD-NASA-0018","STD-ECSS-0023"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"电子单机抗力学加固与三防涂覆实用工艺标准。"},{"kb_id":"STD-NASA-0018","doc_number":"NASA-STD-8739.6B","title_zh":"NASA 制造工艺与静电防护（ESD）实施要求","title_en":"Implementation Requirements for NASA Workmanship Standards","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["元器件与材料工艺","电磁兼容（EMC/ESD）","质量与六性（RAMS）"],"product_levels":["单机","模块/板卡","元器件/材料"],"revision":"Rev.B","release_date":"2021-02-04","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-8739.6A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/all-standards","scope_summary":"汇总 NASA 焊接、线缆束、光纤、聚合物与 ESD 控制（引用 ANSI/ESD S20.20）实施要求，并明确对 IPC 宇航附加规范的补充与优先序。","cross_ref_ids":["STD-CN-QJ-0001","STD-CN-QJ-0002","STD-CN-GB-0007","STD-ECSS-0023"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"电子装联制造与工艺质量控制总入口标准。"},{"kb_id":"STD-NASA-0019","doc_number":"NASA-STD-8739.8B","title_zh":"软件保证与软件安全标准","title_en":"Software Assurance and Software Safety Standard","agency_system":"NASA-NTSS","doc_type":"管理与质量保证","scope_track":"领域细分","disciplines":["软件与FPGA","质量与六性（RAMS）"],"product_levels":["分系统","单机","地面/运控"],"revision":"Rev.B","release_date":"2022-09-08","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-8739.8A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/all-standards","scope_summary":"规定安全关键软件的独立验证与确认（IV&V）、危险控制软件分析、软件可靠性与代码安全保证要求。","cross_ref_ids":["STD-CN-GJB-0008","STD-CN-GJB-0003","STD-ECSS-0024"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"与 NPR 7150.2C 配合使用，对标 ECSS-Q-ST-80C。"},{"kb_id":"STD-NASA-0020","doc_number":"NASA-STD-8719.14C","title_zh":"限制轨道碎片过程标准","title_en":"Process for Limiting Orbital Debris","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["空间安全与碎片减缓"],"product_levels":["整星/飞行器"],"revision":"Rev.C","release_date":"2021-11-05","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-8719.14B","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/standard/NASA/NASA-STD-871914","scope_summary":"规定航天器与末级火箭任务中防解体、能量钝化、离轨处置寿命与再入烧蚀地面伤亡风险评估技术规范。","cross_ref_ids":["STD-ISO-0001","STD-ECSS-0017"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"配套 NASA-HDBK-8719.14 使用，低轨星座设计必查。"},{"kb_id":"STD-NASA-0021","doc_number":"NASA-STD-1006A","title_zh":"空间系统保护标准","title_en":"Space System Protection Standard","agency_system":"NASA-NTSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["空间安全与碎片减缓","测控通信与总线协议"],"product_levels":["整星/飞行器","分系统","地面/运控"],"revision":"Rev.A","release_date":"2022-06-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 NASA-STD-1006","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://standards.nasa.gov/all-standards","scope_summary":"规定遥控指令链加密认证（主/备指令链保护）、PNT 导航抗欺骗/抗干扰恢复力及不明射频干扰上报 6 项核心空间网络安全保护要求。","cross_ref_ids":["STD-ECSS-0017","STD-CCSDS-0006"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"空间系统网络安全与指令防劫持新兴高频标准。"},{"kb_id":"STD-ECSS-0001","doc_number":"ECSS-S-ST-00-01C Rev.1","title_zh":"ECSS 空间系统术语表","title_en":"ECSS system — Glossary of terms","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2023-10-11","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-S-ST-00-01C (2012)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/","scope_summary":"统一 ECSS 全部管理、工程、产品保证与可持续性分支的专业术语与缩略语标准定义。","cross_ref_ids":["STD-NASA-0002"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"阅读 ECSS 规范时校准英文专业术语口径的必备词典。"},{"kb_id":"STD-ECSS-0002","doc_number":"ECSS-M-ST-10C Rev.1","title_zh":"空间项目管理—项目规划与实施","title_en":"Space project management — Project planning and implementation","agency_system":"ESA-ECSS","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["总体SE与项目管理"],"product_levels":["整星/飞行器","分系统"],"revision":"Rev.1","release_date":"2009-03-06","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-M-ST-10C (2008)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/","scope_summary":"定义欧洲航天项目 Phase 0 至 Phase F 全寿命周期划分、里程碑评审（PRR/SRR/PDR/CDR/QR/AR/FRR）与客户-供应商管理模型。","cross_ref_ids":["STD-NASA-0001","STD-ISO-0002","STD-CN-GJB-0001"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"ECSS 官网免费注册下载。"},{"kb_id":"STD-ECSS-0003","doc_number":"ECSS-M-ST-40C Rev.1","title_zh":"空间项目管理—技术状态与信息管理","title_en":"Space project management — Configuration and information management","agency_system":"ESA-ECSS","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2009-03-06","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-M-ST-40C (2008)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standard/ecss-m-st-40c-rev-1-configuration-and-information-management/","scope_summary":"规范航天产品功能/分配/产品基线建立、工程变更（ECR/ECP）、偏离/超差（RFD/RFW）与数据包交付控制。","cross_ref_ids":["STD-CN-GJB-0001","STD-NASA-0001"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"对标国内航天型号技术状态管理与偏离审批流程。"},{"kb_id":"STD-ECSS-0004","doc_number":"ECSS-E-ST-10C Rev.1","title_zh":"空间工程—系统工程通用要求","title_en":"Space engineering — System engineering general requirements","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2017-02-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-ST-10C (2009)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standard/ecss-e-st-10c-rev-1-system-engineering-general-requirements-15-february-2017/","scope_summary":"规定航天系统工程总体任务、需求工程、功能与物理架构设计、接口控制、设计评审数据包（DRD）与各专业集成要求。","cross_ref_ids":["STD-NASA-0002","STD-ECSS-0005"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"配套 ECSS-E-ST-10-06C（技术需求规范编写）可作为需求分解标杆参考。"},{"kb_id":"STD-ECSS-0005","doc_number":"ECSS-E-ST-10-02C Rev.1","title_zh":"空间工程—验证","title_en":"Space engineering — Verification","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["环境适应性与试验验证","总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2018-02-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-ST-10-02C (2009)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/engineering/","scope_summary":"定义航天产品验证流程、模型哲学（STM/EM/QM/PFM/FM）、四种验证方法（试验 T/分析 A/设计评审 ROD/检验 I）及验证控制文件（VCD）。","cross_ref_ids":["STD-ECSS-0006","STD-CN-GJB-0006","STD-NASA-0004"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"构建需求验证矩阵（RVM / VCD）的最佳工程参考规范。"},{"kb_id":"STD-ECSS-0006","doc_number":"ECSS-E-ST-10-03C Rev.1","title_zh":"空间工程—试验","title_en":"Space engineering — Testing","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["环境适应性与试验验证"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2022-05-31","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-ST-10-03C (2012)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/engineering/","scope_summary":"欧空局整星与单机级鉴定/准鉴定/验收试验总规范，系统规定振动、声学、冲击、热真空循环、热平衡、EMC、磁矩与检漏试验要求与容差。","cross_ref_ids":["STD-CN-GJB-0006","STD-CN-GB-0001","STD-CN-GB-0003","STD-NASA-0004","STD-NASA-0005"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"与 GJB 1027A-2020、GSFC-STD-7000B 并称全球三大航天环境试验核心标杆。"},{"kb_id":"STD-ECSS-0007","doc_number":"ECSS-E-ST-10-04C Rev.1","title_zh":"空间工程—空间环境","title_en":"Space engineering — Space environment","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["环境适应性与试验验证"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2020-06-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-ST-10-04C (2008)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/engineering/","scope_summary":"统一定义地球轨道及行星际重力场、磁场、中性大气、等离子体、高能粒子辐射、太阳电磁辐射与微流星体/空间碎片自然环境模型。","cross_ref_ids":["STD-CN-GJB-0005","STD-CN-GB-0005","STD-NASA-0015"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"任务剖面环境输入建模最完整的公开工程标准。"},{"kb_id":"STD-ECSS-0008","doc_number":"ECSS-E-ST-20C Rev.2","title_zh":"空间工程—电气与电子","title_en":"Space engineering — Electrical and electronic","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["供配电与电装","电磁兼容（EMC/ESD）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.2","release_date":"2022-04-08","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-ST-20C Rev.1 (2019)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standard/ecss-e-st-20c-rev-2-electrical-and-electronic-8-april-2022/","scope_summary":"规范航天器供配电母线、一次/二次电源接口、电气隔离与接地、线束、EMC、射频系统及宇航电子通用设计要求。","cross_ref_ids":["STD-CN-GJB-0007","STD-CN-GB-0008","STD-NASA-0014"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"星载电子与电源单机电气接口设计顶层参考。"},{"kb_id":"STD-ECSS-0009","doc_number":"ECSS-E-ST-20-40C","title_zh":"空间工程—ASIC、FPGA 与 IP 核工程","title_en":"Space engineering — ASIC, FPGA and IP Core engineering","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["软件与FPGA","元器件与材料工艺"],"product_levels":["单机","模块/板卡","元器件/材料"],"revision":"Issue C","release_date":"2023-10-11","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/list-of-published-ecss-standards-long/","scope_summary":"专门针对航天 ASIC/FPGA/IP 核的需求规格、RTL 编码风格、抗辐射加固（三模冗余/刷新）、静态时序分析与验证流程规范。","cross_ref_ids":["STD-CN-GJB-0008","STD-ECSS-0022"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"配套 ECSS-Q-ST-60-03C（产品保证）与 ECSS-E-HB-20-40A（抗辐射加固手册）使用。"},{"kb_id":"STD-ECSS-0010","doc_number":"ECSS-E-ST-31C","title_zh":"空间工程—热控","title_en":"Space engineering — Thermal control","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["热控"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Issue C","release_date":"2008-11-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-30 Part 1A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standard/ecss-e-st-31c-thermal-control/","scope_summary":"规定航天器低温/常规/高温三个温区的结构热控设计、热不确定度裕度、热数学模型建立、制造与在轨热控验证要求。","cross_ref_ids":["STD-CN-GB-0002","STD-CN-GB-0003"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"热控分系统与单机热设计裕度核心参考。"},{"kb_id":"STD-ECSS-0011","doc_number":"ECSS-E-ST-32C Rev.1","title_zh":"空间工程—结构","title_en":"Space engineering — Structural general requirements","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["结构与机构"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2008-11-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-ST-32C (2008-07)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/engineering/","scope_summary":"规定航天器主/次结构刚度、强度、屈曲、疲劳、声振响应分析与结构验证通用工程要求。","cross_ref_ids":["STD-NASA-0008","STD-NASA-0009","STD-NASA-0011"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"常与 ECSS-E-ST-32-10C（结构安全系数）配套使用。"},{"kb_id":"STD-ECSS-0012","doc_number":"ECSS-E-ST-33-01C Rev.2","title_zh":"空间工程—机构","title_en":"Space engineering — Mechanisms","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["结构与机构"],"product_levels":["分系统","单机"],"revision":"Rev.2","release_date":"2019-03-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-ST-33-01C Rev.1","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/list-of-published-ecss-standards-long/","scope_summary":"规定航天活动机构的力/力矩裕度计算公式（含惯性/摩擦/弹性不确定度系数）、寿命试验倍率、热真空及防冷焊验证要求。","cross_ref_ids":["STD-NASA-0010","STD-CN-QJ-0003"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"欧洲航天机构驱动裕度公式在全球航天界广泛引用。"},{"kb_id":"STD-ECSS-0013","doc_number":"ECSS-E-ST-40C","title_zh":"空间工程—软件","title_en":"Space engineering — Software","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["软件与FPGA"],"product_levels":["分系统","单机","地面/运控"],"revision":"Issue C (含最新修订)","release_date":"2009-03-06","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-40 Part 1B/2B","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/list-of-published-ecss-standards-long/","scope_summary":"规定星载与地面空间软件需求基线、架构设计、编码实现、软件验证/确认（SVV）、交付验收与维护全生命周期工程要求。","cross_ref_ids":["STD-CN-GJB-0008","STD-CN-GJB-0009","STD-CN-GB-0011","STD-NASA-0003","STD-ECSS-0024"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"注意区分：ECSS-E-ST-40C 为软件工程，ECSS-E-ST-70C 为地面系统与运控。"},{"kb_id":"STD-ECSS-0014","doc_number":"ECSS-E-ST-50-12C Rev.1","title_zh":"空间工程—SpaceWire 链路、节点、路由器与网络","title_en":"Space engineering — SpaceWire — Links, nodes, routers and networks","agency_system":"ESA-ECSS","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["分系统","单机","模块/板卡"],"revision":"Rev.1","release_date":"2019-05-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-ST-50-12C (2008)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/","scope_summary":"国际航天界最普及的星载中高速点对点/路由数据总线协议（2~400 Mbps），规范 LVDS 物理层、DS 编码、字符/交换/包层与虫洞路由。","cross_ref_ids":["STD-ECSS-0015","STD-CN-GB-0012","STD-CN-GB-0013"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"国内外星载有效载荷与综合电子高速互联事实国际标准。"},{"kb_id":"STD-ECSS-0015","doc_number":"ECSS-E-ST-50-11C","title_zh":"空间工程—SpaceFibre 超高速串行链路","title_en":"Space engineering — SpaceFibre — Very high-speed serial link","agency_system":"ESA-ECSS","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["分系统","单机","模块/板卡"],"revision":"Issue C","release_date":"2019-05-15","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/","scope_summary":"新一代多 Gbps 级星载高速串行总线协议（兼容 SpaceWire 包层），内置虚拟通道 QoS、确定性 FDIR 故障恢复与电/光双介质支持。","cross_ref_ids":["STD-ECSS-0014"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"高通量卫星、SAR/高光谱载荷星上高速传输演进协议。"},{"kb_id":"STD-ECSS-0016","doc_number":"ECSS-E-ST-70-41C","title_zh":"空间工程—遥测与遥控包利用标准（PUS）","title_en":"Space engineering — Telemetry and telecommand packet utilization (PUS)","agency_system":"ESA-ECSS","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议","地面支持与运控","软件与FPGA"],"product_levels":["整星/飞行器","分系统","地面/运控"],"revision":"Issue C","release_date":"2016-04-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-E-70-41A","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/","scope_summary":"在 CCSDS 空间包协议（SPP）之上定义标准化星地测控应用层服务（如指令验证 ST[01]、管家遥测 ST[03]、事件报告 ST[05]、内存管理 ST[06]、星上时间调度 ST[11]）。","cross_ref_ids":["STD-CCSDS-0004","STD-CN-GB-0009","STD-CN-GB-0010"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"星务应用层测控协议设计的行业黄金参考，Rev.1 正在推进公评。"},{"kb_id":"STD-ECSS-0017","doc_number":"ECSS-E-ST-80C","title_zh":"空间工程—空间系统全生命周期安全","title_en":"Space engineering — Security in space systems lifecycles","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["空间安全与碎片减缓","测控通信与总线协议"],"product_levels":["整星/飞行器","地面/运控"],"revision":"Issue C","release_date":"2024-07-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/list-of-published-ecss-standards-long/","scope_summary":"2024 年新发布，规范空间段与地面段全生命周期信息安全（Cybersecurity）风险评估、安全架构、加密密钥管理与安全验证。","cross_ref_ids":["STD-NASA-0021","STD-CCSDS-0006"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"与 NASA-STD-1006A 构成欧美航天信息安全核心双基准。"},{"kb_id":"STD-ECSS-0018","doc_number":"ECSS-Q-ST-10C Rev.1","title_zh":"空间产品保证—产品保证管理","title_en":"Space product assurance — Product assurance management","agency_system":"ESA-ECSS","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2016-03-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-Q-ST-10C (2009)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standards/active-standards/","scope_summary":"欧空局产品保证（PA）顶层大纲，统筹质量、可靠性、安全性、元器件、材料工艺与软件产品保证计划及关键项清单（CIL）管理。","cross_ref_ids":["STD-CN-GJB-0001","STD-ECSS-0019"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"可对应我国航天型号的“产品保证大纲”体系。"},{"kb_id":"STD-ECSS-0019","doc_number":"ECSS-Q-ST-20C Rev.2","title_zh":"空间产品保证—质量保证","title_en":"Space product assurance — Quality assurance","agency_system":"ESA-ECSS","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.2","release_date":"2018-02-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-Q-ST-20C Rev.1","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standard/ecss-q-st-20c-rev-2-quality-assurance-1-february-2018/","scope_summary":"规定航天产品制造、总装、测试、不合格品审理（NCR/NRB）、关键检查点（MIP/KIP）及交付数据包（EIDP）质量保证要求。","cross_ref_ids":["STD-CN-GJB-0001","STD-ECSS-0018"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"对标国内“归零/不合格品审理与数据包验收”机制。"},{"kb_id":"STD-ECSS-0020","doc_number":"ECSS-Q-ST-30C Rev.1","title_zh":"空间产品保证—可信性（可靠性/可用性/维修性）","title_en":"Space product assurance — Dependability","agency_system":"ESA-ECSS","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2017-02-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-Q-ST-30C (2009)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/list-of-published-ecss-standards-long/","scope_summary":"规定航天产品可靠性预计、FMECA、单点故障控制、最坏情况电路分析（WCCA）、元器件应力分析与 FDIR 架构验证。","cross_ref_ids":["STD-CN-GJB-0002","STD-CN-GJB-0004","STD-NASA-0016"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"注意：可靠性为 Q-ST-30C，勿与 E-ST-10-12C（辐射效应计算）混淆。"},{"kb_id":"STD-ECSS-0021","doc_number":"ECSS-Q-ST-40C Rev.1","title_zh":"空间产品保证—安全性","title_en":"Space product assurance — Safety","agency_system":"ESA-ECSS","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["质量与六性（RAMS）"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"Rev.1","release_date":"2017-02-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-Q-ST-40C (2009)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/list-of-published-ecss-standards-long/","scope_summary":"规定航天系统危险分析、故障容忍准则（单一故障不得导致严重/灾难后果、双故障不得导致灾难后果）与最小风险设计（DFMR）要求。","cross_ref_ids":["STD-CN-GJB-0003","STD-NASA-0011"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"与 GJB 900A-2012 安全性工程理念高度对应。"},{"kb_id":"STD-ECSS-0022","doc_number":"ECSS-Q-ST-60-13C","title_zh":"空间产品保证—商用（COTS）EEE 元器件宇航应用要求","title_en":"Space product assurance — Commercial electrical, electronic and electromechanical (EEE) components","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["元器件与材料工艺"],"product_levels":["单机","模块/板卡","元器件/材料"],"revision":"Rev.2 (2025)","release_date":"2025-04-30","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-Q-ST-60-13C Rev.1","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/list-of-published-ecss-standards-long/","scope_summary":"2025 年最新修订版，专门规定商业航天/低轨星座采用工业级/汽车级/商用（COTS）元器件的筛选、批鉴定、抗辐射评估与批次控制要求。","cross_ref_ids":["STD-NASA-0013","STD-ECSS-0009"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"商业航天低成本高可靠 COTS 元器件选型与上星评估极高价值标准。"},{"kb_id":"STD-ECSS-0023","doc_number":"ECSS-Q-ST-70-12C Rev.1","title_zh":"空间产品保证—印制电路板（PCB）设计规则","title_en":"Space product assurance — Design rules for printed circuit boards","agency_system":"ESA-ECSS","doc_type":"工程技术标准","scope_track":"领域细分","disciplines":["元器件与材料工艺","供配电与电装"],"product_levels":["模块/板卡","单机"],"revision":"Rev.1","release_date":"2025-04-30","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-Q-ST-70-12C (2014)","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/standard/ecss-q-st-70-12c-rev-1-design-rules-for-printed-circuit-boards-30-april-2025/","scope_summary":"2025-04-30 最新版，详细规定宇航刚性/刚挠结合 PCB 叠层、线宽线距、过孔焊盘环宽、热散热设计、爬电间隙与可制造性规则。","cross_ref_ids":["STD-NASA-0017","STD-NASA-0018"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"硬件 PCB Layout 工程师必查，配套 ECSS-Q-ST-70-60C Rev.1（PCB 鉴定与采购）使用。"},{"kb_id":"STD-ECSS-0024","doc_number":"ECSS-Q-ST-80C","title_zh":"空间产品保证—软件产品保证","title_en":"Space product assurance — Software product assurance","agency_system":"ESA-ECSS","doc_type":"管理与质量保证","scope_track":"领域细分","disciplines":["软件与FPGA","质量与六性（RAMS）"],"product_levels":["分系统","单机","地面/运控"],"revision":"Issue C (含最新修订)","release_date":"2017-02-15","lifecycle_status":"现行 Active","supersedes_ref":"代替 ECSS-Q-80B","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ecss.nl/list-of-published-ecss-standards-long/","scope_summary":"规定空间软件关键度分级（A/B/C/D 级）、软件过程保证、静态/动态代码覆盖率指标及第三方独立软件验证要求。","cross_ref_ids":["STD-CN-GJB-0008","STD-NASA-0019","STD-ECSS-0013"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"与 ECSS-E-ST-40C 成对使用，对标 GJB 5000B 与 NASA-STD-8739.8B。"},{"kb_id":"STD-CCSDS-0001","doc_number":"CCSDS 131.0-B-5","title_zh":"遥测（TM）同步与信道编码","title_en":"TM Synchronization and Channel Coding","agency_system":"CCSDS","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["分系统","单机","地面/运控"],"revision":"Blue Book Issue 5","release_date":"2023-09-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 CCSDS 131.0-B-4（ECSS 采标号 ECSS-E-AS-50-21C Rev.2）","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ccsds.org/publications/bluebooks/","scope_summary":"规定下行遥测帧同步字（ASM）、加扰及卷积码、RS 码、Turbo 码与 LDPC 前向纠错信道编码规范。","cross_ref_ids":["STD-CCSDS-0003","STD-CN-GB-0009"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"中国国家航天局（CNSA）同为 CCSDS 成员机构，星地遥测信道编码国际通用标准。"},{"kb_id":"STD-CCSDS-0002","doc_number":"CCSDS 131.3-B-2","title_zh":"基于 ETSI DVB-S2 标准的空间链路协议","title_en":"CCSDS Space Link Protocols over ETSI DVB-S2 Standard","agency_system":"CCSDS","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["分系统","单机","地面/运控"],"revision":"Blue Book Issue 2","release_date":"2022-03-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 CCSDS 131.3-B-1","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ccsds.org/publications/bluebooks/","scope_summary":"规定高速对地数传任务使用 DVB-S2 调制编码承载 CCSDS 空间数据链路传输帧的适配规范。","cross_ref_ids":["STD-CN-GB-0014","STD-CCSDS-0007"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"我国 2025 年发布的 GB/T 46724-2025 与本协议直接对标。"},{"kb_id":"STD-CCSDS-0003","doc_number":"CCSDS 132.0-B-3","title_zh":"遥测（TM）空间数据链路协议","title_en":"TM Space Data Link Protocol","agency_system":"CCSDS","doc_type":"通信与接口协议","scope_track":"通用基础","disciplines":["测控通信与总线协议"],"product_levels":["整星/飞行器","分系统","地面/运控"],"revision":"Blue Book Issue 3","release_date":"2021-10-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 CCSDS 132.0-B-2（ECSS 采标号 ECSS-E-AS-50-22C Rev.1）","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ccsds.org/publications/bluebooks/","scope_summary":"定义星地同步下行遥测传输帧结构、虚拟信道（VC）复用机制、帧计数与链路安全扩展接口。","cross_ref_ids":["STD-CN-GB-0009","STD-CCSDS-0001","STD-CCSDS-0004"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"几乎所有现代卫星测控下行均遵循本协议或其 AOS/USLP 演进协议。"},{"kb_id":"STD-CCSDS-0004","doc_number":"CCSDS 133.0-B-2","title_zh":"空间包协议（SPP）","title_en":"Space Packet Protocol","agency_system":"CCSDS","doc_type":"通信与接口协议","scope_track":"通用基础","disciplines":["测控通信与总线协议","软件与FPGA"],"product_levels":["整星/飞行器","分系统","单机","地面/运控"],"revision":"Blue Book Issue 2","release_date":"2020-06-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 CCSDS 133.0-B-1","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ccsds.org/publications/bluebooks/","scope_summary":"定义全球航天通用的 6 字节主包头格式（版本号、包类型、APID 应用过程标识符、序列控制、包长），作为遥测遥控与星上载荷数据封装核心基石。","cross_ref_ids":["STD-CN-GB-0009","STD-CN-GB-0010","STD-ECSS-0016"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"航天通信与星载软件最基础的端到端数据包格式协议，必读必背。"},{"kb_id":"STD-CCSDS-0005","doc_number":"CCSDS 231.0-B-4","title_zh":"遥控（TC）同步与信道编码","title_en":"TC Synchronization and Channel Coding","agency_system":"CCSDS","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["分系统","单机","地面/运控"],"revision":"Blue Book Issue 4 Cor.1 (2026-07)","release_date":"2026-07-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 CCSDS 231.0-B-3（ECSS 采标号 ECSS-E-AS-50-24C Rev.1）","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ccsds.org/publications/allpubs/","scope_summary":"规定上行遥控 CLTU 结构、BCH 与短码 LDPC 信道编码、起始/结束序列与伪随机化机制，确保指令极低误接收率。","cross_ref_ids":["STD-CCSDS-0006","STD-CN-GB-0009"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"2026-07 发布最新技术勘误 Cor.1。"},{"kb_id":"STD-CCSDS-0006","doc_number":"CCSDS 232.0-B-4","title_zh":"遥控（TC）空间数据链路协议","title_en":"TC Space Data Link Protocol","agency_system":"CCSDS","doc_type":"通信与接口协议","scope_track":"通用基础","disciplines":["测控通信与总线协议"],"product_levels":["整星/飞行器","分系统","地面/运控"],"revision":"Blue Book Issue 4","release_date":"2021-10-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 CCSDS 232.0-B-3（ECSS 采标号 ECSS-E-AS-50-25C Rev.1）","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ccsds.org/publications/allpubs/","scope_summary":"定义地对星上行遥控传输帧格式、旁路/序列控制模式（配合 COP-1 CCSDS 232.1-B-2）与数据链路安全（SDLS）扩展。","cross_ref_ids":["STD-CCSDS-0005","STD-NASA-0021","STD-ECSS-0017"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"上行测控指令链路通用核心蓝皮书。"},{"kb_id":"STD-CCSDS-0007","doc_number":"CCSDS 732.0-B-4","title_zh":"高级在轨系统（AOS）空间数据链路协议","title_en":"AOS Space Data Link Protocol","agency_system":"CCSDS","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["整星/飞行器","分系统","地面/运控"],"revision":"Blue Book Issue 4","release_date":"2021-10-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 CCSDS 732.0-B-3（ECSS 采标号 ECSS-E-AS-50-23C Rev.1）","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ccsds.org/publications/bluebooks/","scope_summary":"面向高速数传、多业务复用（图像/音频/包/比特流）与空间站/中继卫星的高级在轨数据链路协议。","cross_ref_ids":["STD-CN-GB-0014","STD-CN-GB-0016","STD-CCSDS-0002"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"高速有效载荷数传主流链路协议（注：官网已有向 Issue 6 及 USLP 演进的更新趋势，查新时留意）。"},{"kb_id":"STD-CCSDS-0008","doc_number":"CCSDS 734.2-B-1","title_zh":"CCSDS 束协议（Bundle Protocol / DTN）规范","title_en":"CCSDS Bundle Protocol Specification","agency_system":"CCSDS","doc_type":"通信与接口协议","scope_track":"领域细分","disciplines":["测控通信与总线协议"],"product_levels":["整星/飞行器","地面/运控"],"revision":"Blue Book Issue 1","release_date":"2015-09-01","lifecycle_status":"现行 Active","supersedes_ref":"","compliance_level":"L1-公开全文","storage_mode":"官方公开在线/PDF直链","source_url":"https://ccsds.org/publications/bluebooks/","scope_summary":"定义面向星间网与深空大时延/间歇连通场景的存储-转发容延迟网络（DTN）束协议规范。","cross_ref_ids":["STD-CN-GB-0009"],"priority_tier":"Tier3-扩展参考","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"深空探测及低轨星座星间路由组网前沿协议参考。"},{"kb_id":"STD-ISO-0001","doc_number":"ISO 24113:2023","title_zh":"空间系统—空间碎片减缓要求","title_en":"Space systems — Space debris mitigation requirements","agency_system":"ISO-TC20","doc_type":"工程技术标准","scope_track":"通用基础","disciplines":["空间安全与碎片减缓"],"product_levels":["整星/飞行器"],"revision":"4th Edition (2023)","release_date":"2023-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 ISO 24113:2019（ECSS 采标号 ECSS-U-AS-10C）","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://committee.iso.org/committee/46614.html?view=catalogue&angularParam=p/0/u/1/w/0/d/0","scope_summary":"国际公认的空间碎片减缓顶层标准，规定航天器与末级火箭防意外释放、防解体、寿命末期钝化与离轨处置要求。","cross_ref_ids":["STD-NASA-0020","STD-ECSS-0017"],"priority_tier":"Tier1-核心必查","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"ISO 版权付费标准，仅存元数据；详细工程实施细则可免费参考对标的 NASA-STD-8719.14C。"},{"kb_id":"STD-ISO-0002","doc_number":"ISO 14300-1:2023","title_zh":"空间系统—项目管理","title_en":"Space systems — Programme management — Part 1: Structuring of a project","agency_system":"ISO-TC20","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["总体SE与项目管理"],"product_levels":["整星/飞行器","分系统"],"revision":"2023版","release_date":"2023-01-01","lifecycle_status":"现行 Active","supersedes_ref":"代替 ISO 14300-1:2011","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://committee.iso.org/committee/46614.html?view=catalogue&angularParam=p/0/u/1/w/0/d/0","scope_summary":"国际航天项目全生命周期组织架构、阶段划分与工作分解结构（WBS）通用管理框架。","cross_ref_ids":["STD-NASA-0001","STD-ECSS-0002","STD-CN-GJB-0001"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"ISO 版权付费标准，仅存公开元数据与对标索引。"},{"kb_id":"STD-ISO-0003","doc_number":"ISO 16290","title_zh":"空间系统—技术成熟度等级（TRL）定义与评估准则","title_en":"Space systems — Definition of the Technology Readiness Levels (TRLs) and their criteria of assessment","agency_system":"ISO-TC20","doc_type":"管理与质量保证","scope_track":"通用基础","disciplines":["总体SE与项目管理"],"product_levels":["整星/飞行器","分系统","单机"],"revision":"2013版","release_date":"2013-10-01","lifecycle_status":"现行 Active","supersedes_ref":"ECSS 采标号 ECSS-E-AS-11C","compliance_level":"L2-付费或受限仅存索引","storage_mode":"仅公开元数据与摘要","source_url":"https://ecss.nl/standards/active-standards/engineering/","scope_summary":"定义空间技术 TRL 1~9 级（从基本原理观察到飞行验证成功）的量化成熟度评估准则，用于新技术上星风险把关。","cross_ref_ids":["STD-NASA-0001","STD-ECSS-0004"],"priority_tier":"Tier2-专业常用","verified_status":"已核验","verified_by":"Antigravity-Init","last_checked_at":"2026-12-28","remarks":"ECSS 通过 ECSS-E-AS-11C 正式采用本标准。"}];
+
+    const AGENCY_ORDER = [
+      "CN-GJB", "CN-QJ", "CN-GB", "CN-TSTD",
+      "NASA-NODIS", "NASA-Center", "NASA-NTSS", "US-MIL-IPC",
+      "ESA-ECSS", "ESA-ESCC", "CCSDS", "ISO-TC20"
+    ];
+
+    const AGENCY_LABELS = {
+      "CN-GJB": "中国国军标 (GJB)",
+      "CN-QJ": "中国航天行标 (QJ)",
+      "CN-GB": "中国宇航国标 (GB/T)",
+      "CN-TSTD": "中国商业航天团标",
+      "NASA-NODIS": "NASA 指令 (NODIS)",
+      "NASA-Center": "NASA 中心规范 (GEVS)",
+      "NASA-NTSS": "NASA 技术标准 (NTSS)",
+      "US-MIL-IPC": "美系军标/工业标",
+      "ESA-ECSS": "欧空局 (ECSS)",
+      "ESA-ESCC": "欧空局元器件 (ESCC)",
+      "CCSDS": "空间数据协议 (CCSDS)",
+      "ISO-TC20": "国际标准 (ISO TC20)"
+    };
+
+    const MAPPING_TOPICS = [
+      {
+        id: "M01", track: "通用基础", title: "项目管理与质量保证",
+        tip: "国内承研以 GJB 9001C 建体系；全寿命周期阶段评审（SRR/PDR/CDR）与数据包（DRD）重点参考 ECSS-M-ST-10C 与 NPR 7120.5F。",
+        cn: ["STD-CN-GJB-0001"],
+        nasa: ["STD-NASA-0001"],
+        ecss: ["STD-ECSS-0002", "STD-ECSS-0003", "STD-ECSS-0018", "STD-ECSS-0019"],
+        intl: ["STD-ISO-0002", "STD-ISO-0003"]
+      },
+      {
+        id: "M02", track: "通用基础", title: "系统工程、需求分解与验证方法",
+        tip: "正向需求分解、验证矩阵（VCD）与模型哲学（EM/QM/PFM/FM）强烈建议结合 ECSS-E-ST-10C / 10-02C 与 NPR 7123.1C。",
+        cn: ["STD-CN-GJB-0001"],
+        nasa: ["STD-NASA-0002", "STD-NASA-0007"],
+        ecss: ["STD-ECSS-0001", "STD-ECSS-0004", "STD-ECSS-0005"],
+        intl: ["STD-ISO-0003"]
+      },
+      {
+        id: "M03", track: "通用基础", title: "整星与单机环境试验总纲",
+        tip: "国内传统型号执行 GJB 1027A-2020；商业小卫星准鉴定（Protoflight）量级与剪裁可对照 NASA GEVS（GSFC-STD-7000B）与 ECSS-E-ST-10-03C。",
+        cn: ["STD-CN-GJB-0006", "STD-CN-GB-0001", "STD-CN-GJB-0005"],
+        nasa: ["STD-NASA-0004", "STD-NASA-0005"],
+        ecss: ["STD-ECSS-0006"],
+        intl: []
+      },
+      {
+        id: "M04", track: "通用基础", title: "可靠性、安全性与测试性（六性 RAMS）",
+        tip: "国内遵循 GJB 450B / 900A / 2547A；单点故障容忍准则、FMECA 与最坏情况电路分析（WCCA）实施细则参考 ECSS-Q-ST-30C / 40C。",
+        cn: ["STD-CN-GJB-0002", "STD-CN-GJB-0003", "STD-CN-GJB-0004"],
+        nasa: ["STD-NASA-0016"],
+        ecss: ["STD-ECSS-0020", "STD-ECSS-0021"],
+        intl: []
+      },
+      {
+        id: "M05", track: "通用基础", title: "电磁兼容（EMC）、电搭接与静电防护",
+        tip: "EMC 测试项目与限值执行 GJB 151B-2013 空间系统条款；机箱电搭接阻值与在轨充放电防护参考 NASA-STD-4003A（2026复审）与 NASA-HDBK-4002B。",
+        cn: ["STD-CN-GJB-0007", "STD-CN-QJ-0002"],
+        nasa: ["STD-NASA-0014", "STD-NASA-0015", "STD-NASA-0018"],
+        ecss: ["STD-ECSS-0008"],
+        intl: []
+      },
+      {
+        id: "M06", track: "通用基础", title: "多余物（FOD）防控与基础材料工艺",
+        tip: "多余物防控执行国标 GB/T 40539-2021 / QJ 2850A；真空出气（TML/CVCM）与禁限用材料清单参考 NASA-STD-6016C。",
+        cn: ["STD-CN-GB-0007", "STD-CN-QJ-0001"],
+        nasa: ["STD-NASA-0013", "STD-NASA-0018"],
+        ecss: ["STD-ECSS-0019"],
+        intl: []
+      },
+      {
+        id: "M07", track: "通用基础", title: "空间碎片减缓与信息安全防护",
+        tip: "离轨与钝化要求参考 ISO 24113:2023 与免费公开的 NASA-STD-8719.14C；指令链加密与抗干扰参考 NASA-STD-1006A 与 ECSS-E-ST-80C。",
+        cn: ["STD-CN-GB-0009"],
+        nasa: ["STD-NASA-0020", "STD-NASA-0021"],
+        ecss: ["STD-ECSS-0017"],
+        intl: ["STD-ISO-0001"]
+      },
+      {
+        id: "M08", track: "领域细分", title: "热控设计与热真空/热平衡试验",
+        tip: "试验执行 2026 最新版 GB/T 34515-2026（已代替 2017 版）与 GB/T 34522-2017；热不确定度裕度与温区定义参考 ECSS-E-ST-31C。",
+        cn: ["STD-CN-GB-0002", "STD-CN-GB-0003"],
+        nasa: ["STD-NASA-0004"],
+        ecss: ["STD-ECSS-0010", "STD-ECSS-0006"],
+        intl: []
+      },
+      {
+        id: "M09", track: "领域细分", title: "结构强度、振声试验与活动机构",
+        tip: "2026 年声学与振声载荷标准同步焕新（GB/T 47271-2026、NASA-STD-7001C、NASA-STD-5002B）；结构安全系数与机构力矩裕度对照 NASA 5001B/5017B 与 ECSS 32C/33-01C。",
+        cn: ["STD-CN-GB-0004", "STD-CN-QJ-0003"],
+        nasa: ["STD-NASA-0006", "STD-NASA-0008", "STD-NASA-0009", "STD-NASA-0010", "STD-NASA-0011"],
+        ecss: ["STD-ECSS-0011", "STD-ECSS-0012"],
+        intl: []
+      },
+      {
+        id: "M10", track: "领域细分", title: "空间自然环境与地面模拟效应试验",
+        tip: "组件与材料地面效应试验执行 GB/T 46189-2025 与 GB/T 41543-2022；轨道辐射/原子氧/等离子体输入模型参考 ECSS-E-ST-10-04C。",
+        cn: ["STD-CN-GB-0005", "STD-CN-GB-0006"],
+        nasa: ["STD-NASA-0015"],
+        ecss: ["STD-ECSS-0007"],
+        intl: []
+      },
+      {
+        id: "M11", track: "领域细分", title: "星地测控链路、高速数传与空间包协议",
+        tip: "CNSA 同为 CCSDS 成员，国内空间数据国标与 CCSDS 高度兼容；端到端封装必读 CCSDS 133.0-B-2（SPP）+ ECSS-E-ST-70-41C（PUS）。",
+        cn: ["STD-CN-GB-0009", "STD-CN-GB-0014", "STD-CN-GB-0015", "STD-CN-GB-0016"],
+        nasa: ["STD-NASA-0021"],
+        ecss: ["STD-ECSS-0016"],
+        intl: ["STD-CCSDS-0001", "STD-CCSDS-0002", "STD-CCSDS-0003", "STD-CCSDS-0004", "STD-CCSDS-0005", "STD-CCSDS-0006", "STD-CCSDS-0007", "STD-CCSDS-0008"]
+      },
+      {
+        id: "M12", track: "领域细分", title: "星载信息系统与内部总线协议",
+        tip: "控制总线遵循最新国标 GB/T 43669-2024（1553B）或 GB/T 43671-2024（CAN）；中高速有效载荷数据互联遵循 SpaceWire / SpaceFibre。",
+        cn: ["STD-CN-GB-0010", "STD-CN-GB-0012", "STD-CN-GB-0013"],
+        nasa: [],
+        ecss: ["STD-ECSS-0014", "STD-ECSS-0015"],
+        intl: ["STD-CCSDS-0004"]
+      },
+      {
+        id: "M13", track: "领域细分", title: "星载嵌入式软件与 FPGA/ASIC 工程",
+        tip: "软件过程与文档以 GJB 5000B / GJB 438C 为准；星载软件分层架构参考 GB/T 43374-2023；FPGA 抗辐射加固与验证重点借鉴 ECSS-E-ST-20-40C。",
+        cn: ["STD-CN-GJB-0008", "STD-CN-GJB-0009", "STD-CN-GB-0011"],
+        nasa: ["STD-NASA-0003", "STD-NASA-0019"],
+        ecss: ["STD-ECSS-0013", "STD-ECSS-0024", "STD-ECSS-0009"],
+        intl: []
+      },
+      {
+        id: "M14", track: "领域细分", title: "宇航/COTS 元器件、PCB 与装联工艺",
+        tip: "商业航天低成本高可靠选型与 Layout 强烈推荐对照 2025 最新修订的 ECSS-Q-ST-60-13C（COTS 器件）与 ECSS-Q-ST-70-12C Rev.1（PCB 规则）及 NASA-STD-8739.1B。",
+        cn: ["STD-CN-GB-0008", "STD-CN-QJ-0001", "STD-CN-QJ-0002"],
+        nasa: ["STD-NASA-0013", "STD-NASA-0017", "STD-NASA-0018"],
+        ecss: ["STD-ECSS-0022", "STD-ECSS-0023", "STD-ECSS-0008"],
+        intl: []
+      }
+    ];
+
+    // Quick lookup maps & symmetric cross-ref graph
+    const byId = new Map(STANDARDS.map(s => [s.kb_id, s]));
+    const reverseRefs = new Map();
+    STANDARDS.forEach(s => reverseRefs.set(s.kb_id, new Set()));
+    STANDARDS.forEach(s => {
+      (s.cross_ref_ids || []).forEach(refId => {
+        if (reverseRefs.has(refId)) reverseRefs.get(refId).add(s.kb_id);
+      });
+    });
+
+    // App State
+    const state = {
+      activeTab: "explorer",
+      search: "",
+      track: "",
+      agencyGroup: "",
+      agencySub: "",
+      discipline: "",
+      level: "",
+      compliance: "",
+      priority: "",
+      recentOnly: false,
+      sort: "china_first",
+      mapFilter: "all",
+      wbPreviewMode: "prompt",
+      selectedIds: new Set(),
+      drawerId: null
+    };
+
+    // Helpers
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function getAgencyGroup(agency) {
+      if (agency.startsWith("CN-")) return "CN";
+      if (agency.startsWith("NASA-") || agency.startsWith("US-")) return "NASA";
+      if (agency.startsWith("ESA-")) return "ESA";
+      return "INTL";
+    }
+
+    function getAgencyBadgeClass(agency) {
+      const g = getAgencyGroup(agency);
+      if (g === "CN") return "badge-cn";
+      if (g === "NASA") return "badge-nasa";
+      if (g === "ESA") return "badge-ecss";
+      return "badge-intl";
+    }
+
+    function getSymmetricRefs(kbId) {
+      const s = byId.get(kbId);
+      if (!s) return [];
+      const set = new Set([...(s.cross_ref_ids || []), ...(reverseRefs.get(kbId) || [])]);
+      set.delete(kbId);
+      return Array.from(set).map(id => byId.get(id)).filter(Boolean);
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("hidden"), 2400);
+    }
+
+    async function copyText(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+    }
+
+    function downloadCsv(items, filename) {
+      const fields = [
+        "kb_id", "doc_number", "title_zh", "title_en", "agency_system", "doc_type",
+        "scope_track", "disciplines", "product_levels", "revision", "release_date",
+        "lifecycle_status", "supersedes_ref", "compliance_level", "storage_mode",
+        "source_url", "scope_summary", "cross_ref_ids", "priority_tier", "verified_status", "remarks"
+      ];
+      const csvCell = (val) => {
+        const str = Array.isArray(val) ? val.join("; ") : String(val ?? "");
+        return `"${str.replace(/"/g, '""')}"`;
+      };
+      const rows = [fields.join(","), ...items.map(s => fields.map(f => csvCell(s[f])).join(","))];
+      const blob = new Blob(["\uFEFF" + rows.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`已导出 ${items.length} 项标准至 ${filename}`);
+    }
+
+    // Filtering & Sorting
+    function getFilteredStandards() {
+      const q = state.search.trim().toLowerCase();
+      let list = STANDARDS.filter(s => {
+        if (state.track && s.scope_track !== state.track) return false;
+        if (state.agencyGroup && getAgencyGroup(s.agency_system) !== state.agencyGroup) return false;
+        if (state.agencySub && s.agency_system !== state.agencySub) return false;
+        if (state.discipline && !(s.disciplines || []).includes(state.discipline)) return false;
+        if (state.level && !(s.product_levels || []).includes(state.level)) return false;
+        if (state.compliance && s.compliance_level !== state.compliance) return false;
+        if (state.priority && s.priority_tier !== state.priority) return false;
+        if (state.recentOnly && (s.release_date || "") < "2024-01-01") return false;
+        if (q) {
+          const hay = [
+            s.kb_id, s.doc_number, s.title_zh, s.title_en, s.agency_system,
+            s.scope_summary, s.remarks, s.supersedes_ref,
+            ...(s.disciplines || []), ...(s.product_levels || [])
+          ].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const tierRank = { "Tier1-核心必查": 1, "Tier2-专业常用": 2, "Tier3-扩展参考": 3 };
+      list.sort((a, b) => {
+        if (state.sort === "date_desc") {
+          return (b.release_date || "").localeCompare(a.release_date || "");
+        }
+        if (state.sort === "tier_first") {
+          const td = (tierRank[a.priority_tier] || 9) - (tierRank[b.priority_tier] || 9);
+          if (td !== 0) return td;
+          return AGENCY_ORDER.indexOf(a.agency_system) - AGENCY_ORDER.indexOf(b.agency_system);
+        }
+        if (state.sort === "doc_asc") {
+          return a.doc_number.localeCompare(b.doc_number);
+        }
+        // china_first default
+        const ad = AGENCY_ORDER.indexOf(a.agency_system) - AGENCY_ORDER.indexOf(b.agency_system);
+        if (ad !== 0) return ad;
+        return a.kb_id.localeCompare(b.kb_id);
+      });
+      return list;
+    }
+
+    function countActiveSecondaryFilters() {
+      let n = 0;
+      if (state.agencyGroup) n++;
+      if (state.agencySub) n++;
+      if (state.discipline) n++;
+      if (state.level) n++;
+      if (state.compliance) n++;
+      if (state.priority) n++;
+      if (state.recentOnly) n++;
+      return n;
+    }
+
+    // Initialization of Filter Dropdowns & KPIs
+    function initStaticData() {
+      const total = STANDARDS.length;
+      const general = STANDARDS.filter(s => s.scope_track === "通用基础").length;
+      const domain = total - general;
+      const cnItems = STANDARDS.filter(s => getAgencyGroup(s.agency_system) === "CN");
+      const foreignCount = total - cnItems.length;
+      const l1Count = STANDARDS.filter(s => s.compliance_level.startsWith("L1")).length;
+      const l2Count = total - l1Count;
+
+      document.getElementById("kpi-total").textContent = total;
+      document.getElementById("kpi-general").textContent = general;
+      document.getElementById("kpi-domain").textContent = domain;
+      document.getElementById("kpi-china").textContent = cnItems.length;
+      document.getElementById("kpi-foreign").textContent = foreignCount;
+      document.getElementById("kpi-l1").textContent = l1Count;
+      document.getElementById("kpi-l2").textContent = l2Count;
+      document.getElementById("total-count-inline").textContent = total;
+
+      const cnGb = cnItems.filter(s => s.agency_system === "CN-GB").length;
+      const cnGjb = cnItems.filter(s => s.agency_system === "CN-GJB").length;
+      const cnQj = cnItems.filter(s => s.agency_system === "CN-QJ").length;
+      document.getElementById("kpi-china-sub").textContent = `GB/T ${cnGb} · GJB ${cnGjb} · QJ ${cnQj}`;
+
+      const nasaN = STANDARDS.filter(s => getAgencyGroup(s.agency_system) === "NASA").length;
+      const esaN = STANDARDS.filter(s => getAgencyGroup(s.agency_system) === "ESA").length;
+      const intlN = STANDARDS.filter(s => getAgencyGroup(s.agency_system) === "INTL").length;
+      document.getElementById("kpi-foreign-sub").textContent = `NASA ${nasaN} · ECSS ${esaN} · 国际 ${intlN}`;
+
+      // Populate dropdowns
+      const agencySubSel = document.getElementById("filter-agency-sub");
+      AGENCY_ORDER.forEach(a => {
+        const count = STANDARDS.filter(s => s.agency_system === a).length;
+        if (count > 0) {
+          const opt = document.createElement("option");
+          opt.value = a;
+          opt.textContent = `${AGENCY_LABELS[a] || a} (${count})`;
+          agencySubSel.appendChild(opt);
+        }
+      });
+
+      const discCounts = {};
+      STANDARDS.forEach(s => (s.disciplines || []).forEach(d => discCounts[d] = (discCounts[d] || 0) + 1));
+      const discSel = document.getElementById("filter-discipline");
+      Object.entries(discCounts).sort((a, b) => b[1] - a[1]).forEach(([d, c]) => {
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = `${d} (${c})`;
+        discSel.appendChild(opt);
+      });
+
+      const lvlCounts = {};
+      STANDARDS.forEach(s => (s.product_levels || []).forEach(l => lvlCounts[l] = (lvlCounts[l] || 0) + 1));
+      const lvlSel = document.getElementById("filter-level");
+      ["整星/飞行器", "分系统", "单机", "模块/板卡", "元器件/材料", "地面/运控"].forEach(l => {
+        if (lvlCounts[l]) {
+          const opt = document.createElement("option");
+          opt.value = l;
+          opt.textContent = `${l} (${lvlCounts[l]})`;
+          lvlSel.appendChild(opt);
+        }
+      });
+    }
+
+    // Render Tab Navigation & Active Controls
+    function syncControlUI() {
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === state.activeTab;
+        btn.classList.toggle("border-[var(--primary)]", active);
+        btn.classList.toggle("text-[var(--foreground)]", active);
+        btn.classList.toggle("border-transparent", !active);
+        btn.classList.toggle("text-[var(--muted-foreground)]", !active);
+      });
+      document.querySelectorAll(".tab-panel").forEach(p => {
+        p.classList.toggle("hidden", p.id !== `panel-${state.activeTab}`);
+      });
+
+      document.querySelectorAll(".track-btn").forEach(btn => {
+        const active = btn.dataset.track === state.track;
+        btn.classList.toggle("bg-[var(--primary)]", active);
+        btn.classList.toggle("text-[var(--primary-foreground)]", active);
+        btn.classList.toggle("text-[var(--muted-foreground)]", !active);
+      });
+
+      document.querySelectorAll(".agency-pill").forEach(btn => {
+        const active = btn.dataset.agencyGroup === state.agencyGroup;
+        btn.classList.toggle("pill-active", active);
+        btn.classList.toggle("bg-[var(--background)]", !active);
+        btn.classList.toggle("text-[var(--foreground)]", !active);
+      });
+
+      document.getElementById("filter-agency-sub").value = state.agencySub;
+      document.getElementById("filter-discipline").value = state.discipline;
+      document.getElementById("filter-level").value = state.level;
+      document.getElementById("filter-compliance").value = state.compliance;
+      document.getElementById("filter-priority").value = state.priority;
+      document.getElementById("sort-select").value = state.sort;
+      document.getElementById("search-input").value = state.search;
+      document.getElementById("btn-clear-search").classList.toggle("hidden", !state.search);
+
+      const fc = countActiveSecondaryFilters();
+      const mBadge = document.getElementById("mobile-filter-count");
+      mBadge.textContent = fc;
+      mBadge.classList.toggle("hidden", fc === 0);
+
+      document.querySelectorAll(".map-filter-btn").forEach(btn => {
+        const active = btn.dataset.mapFilter === state.mapFilter;
+        btn.classList.toggle("bg-[var(--primary)]", active);
+        btn.classList.toggle("text-[var(--primary-foreground)]", active);
+        btn.classList.toggle("text-[var(--muted-foreground)]", !active);
+      });
+
+      document.querySelectorAll(".wb-preview-btn").forEach(btn => {
+        const active = btn.dataset.preview === state.wbPreviewMode;
+        btn.classList.toggle("pill-active", active);
+        btn.classList.toggle("bg-[var(--background)]", !active);
+        btn.classList.toggle("text-[var(--muted-foreground)]", !active);
+      });
+    }
+
+    // Render Explorer List
+    function renderExplorer() {
+      const list = getFilteredStandards();
+      document.getElementById("result-count").textContent = list.length;
+      document.getElementById("tab-count-explorer").textContent = `(${list.length})`;
+
+      const container = document.getElementById("standards-list");
+      const emptyEl = document.getElementById("empty-state");
+
+      if (list.length === 0) {
+        container.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+      emptyEl.classList.add("hidden");
+
+      container.innerHTML = list.map(s => {
+        const selected = state.selectedIds.has(s.kb_id);
+        const isL1 = s.compliance_level.startsWith("L1");
+        const refsCount = getSymmetricRefs(s.kb_id).length;
+        const isRecent = (s.release_date || "") >= "2024-01-01";
+        return `
+          <article class="p-3 sm:p-3.5 rounded-lg bg-[var(--card)] border ${selected ? "border-[var(--primary)]" : "border-[var(--border)]"} hover:border-[var(--primary)]/70 transition-colors">
+            <div class="flex items-start gap-2.5 sm:gap-3">
+              <div class="pt-0.5 shrink-0">
+                <input type="checkbox" data-select-id="${escapeHtml(s.kb_id)}" ${selected ? "checked" : ""}
+                  aria-label="选择 ${escapeHtml(s.doc_number)}"
+                  class="std-checkbox w-4 h-4 accent-[var(--primary)] cursor-pointer rounded" />
+              </div>
+
+              <div class="flex-1 min-w-0 space-y-1.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <button type="button" data-open-id="${escapeHtml(s.kb_id)}" class="font-mono text-sm font-semibold text-[var(--foreground)] hover:text-[var(--link)] text-left cursor-pointer">
+                    ${escapeHtml(s.doc_number)}
+                  </button>
+                  <span class="px-1.5 py-0.5 rounded text-xs font-medium ${getAgencyBadgeClass(s.agency_system)}">${escapeHtml(s.agency_system)}</span>
+                  <span class="px-1.5 py-0.5 rounded text-xs ${isL1 ? "badge-l1" : "badge-l2"}">${isL1 ? "L1 公开" : "L2 索引"}</span>
+                  <span class="px-1.5 py-0.5 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(s.scope_track)}</span>
+                  ${s.priority_tier.startsWith("Tier1") ? `<span class="px-1.5 py-0.5 rounded text-xs border border-[var(--border)] text-[var(--foreground)]">Tier1 必查</span>` : ""}
+                  ${isRecent ? `<span class="px-1.5 py-0.5 rounded text-xs border border-[var(--primary)]/50 text-[var(--primary)]">${escapeHtml(s.release_date.slice(0, 4))} 新版</span>` : ""}
+                </div>
+
+                <div>
+                  <button type="button" data-open-id="${escapeHtml(s.kb_id)}" class="text-sm font-medium text-[var(--foreground)] hover:text-[var(--link)] text-left cursor-pointer">
+                    ${escapeHtml(s.title_zh)}
+                  </button>
+                  ${s.title_en ? `<div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(s.title_en)}</div>` : ""}
+                </div>
+
+                <p class="text-xs text-[var(--muted-foreground)] line-clamp-2 leading-relaxed">
+                  ${escapeHtml(s.scope_summary)}
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div class="flex flex-wrap items-center gap-1.5 text-xs">
+                    ${(s.disciplines || []).map(d => `<span class="px-1.5 py-0.5 rounded bg-[var(--background)] border border-[var(--card-border)] text-[var(--muted-foreground)]">${escapeHtml(d)}</span>`).join("")}
+                    <span class="text-[var(--muted-foreground)] tabular-nums ml-1">${escapeHtml(s.revision)} · ${escapeHtml(s.release_date)}</span>
+                  </div>
+
+                  <div class="flex items-center gap-2 shrink-0 text-xs">
+                    <button type="button" data-open-id="${escapeHtml(s.kb_id)}" class="px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] hover:bg-[var(--secondary)] cursor-pointer">
+                      详情${refsCount > 0 ? ` · 对标(${refsCount})` : ""}
+                    </button>
+                    <a href="${escapeHtml(s.source_url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 rounded text-[var(--link)] hover:underline">
+                      官方源 ↗
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // Render Cross-System Mapping Tab
+    function renderMapping() {
+      const container = document.getElementById("mapping-container");
+      const topics = MAPPING_TOPICS.filter(t => state.mapFilter === "all" || t.track === state.mapFilter);
+
+      const renderCol = (label, ids, extraClass = "") => {
+        const pills = ids.map(id => {
+          const s = byId.get(id);
+          if (!s) return "";
+          const sel = state.selectedIds.has(s.kb_id);
+          return `
+            <div class="p-2 rounded-md bg-[var(--background)] border ${sel ? "border-[var(--primary)]" : "border-[var(--card-border)]"} flex items-start gap-2">
+              <input type="checkbox" data-select-id="${escapeHtml(s.kb_id)}" ${sel ? "checked" : ""}
+                aria-label="选择 ${escapeHtml(s.doc_number)}"
+                class="std-checkbox mt-0.5 w-3.5 h-3.5 accent-[var(--primary)] cursor-pointer shrink-0" />
+              <button type="button" data-open-id="${escapeHtml(s.kb_id)}" class="text-left min-w-0 flex-1 cursor-pointer group">
+                <div class="font-mono text-xs font-semibold text-[var(--foreground)] group-hover:text-[var(--link)] truncate">${escapeHtml(s.doc_number)}</div>
+                <div class="text-xs text-[var(--muted-foreground)] truncate">${escapeHtml(s.title_zh)}</div>
+              </button>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="p-2.5 rounded-md bg-[var(--sidebar)] border border-[var(--card-border)] space-y-2 ${extraClass}">
+            <div class="text-xs font-medium text-[var(--muted-foreground)]">${label}</div>
+            <div class="space-y-1.5">
+              ${pills || `<div class="text-xs text-[var(--placeholder)] py-1">暂无直接映射项</div>`}
+            </div>
+          </div>
+        `;
+      };
+
+      container.innerHTML = topics.map(t => {
+        const allIds = [...new Set([...t.cn, ...t.nasa, ...t.ecss, ...t.intl])];
+        return `
+          <div class="p-3.5 rounded-lg bg-[var(--card)] border border-[var(--border)] space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs px-1.5 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(t.id)}</span>
+                <h3 class="text-sm font-semibold text-[var(--foreground)]">${escapeHtml(t.title)}</h3>
+                <span class="text-xs px-1.5 py-0.5 rounded border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(t.track)}</span>
+              </div>
+              <button type="button" data-select-topic="${escapeHtml(t.id)}" class="self-start sm:self-auto px-2.5 py-1 text-xs rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] hover:opacity-85 cursor-pointer shrink-0">
+                + 选入本专题 (${allIds.length}项)
+              </button>
+            </div>
+
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(t.tip)}</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-2.5">
+              ${renderCol("中国航天主基准（GJB / QJ / GB-T）", t.cn, "china-accent-col")}
+              ${renderCol("NASA 参考标准（L1 公开）", t.nasa)}
+              ${renderCol("ESA / ECSS 参考标准（L1 公开）", t.ecss)}
+              ${renderCol("CCSDS / ISO 国际标准", t.intl)}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Render Insights Tab
+    function renderInsights() {
+      // Agency chart
+      const agencyEl = document.getElementById("chart-agencies");
+      const agencyData = AGENCY_ORDER.map(a => ({
+        key: a,
+        label: AGENCY_LABELS[a] || a,
+        count: STANDARDS.filter(s => s.agency_system === a).length
+      })).filter(x => x.count > 0);
+      const maxA = Math.max(...agencyData.map(x => x.count), 1);
+
+      const groupColor = (a) => {
+        const g = getAgencyGroup(a);
+        if (g === "CN") return "var(--chart-1)";
+        if (g === "NASA") return "var(--chart-2)";
+        if (g === "ESA") return "var(--chart-3)";
+        return "var(--chart-4)";
+      };
+
+      agencyEl.innerHTML = agencyData.map(x => `
+        <button type="button" data-jump-agency="${escapeHtml(x.key)}" class="w-full text-left group cursor-pointer space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--foreground)] group-hover:text-[var(--link)]">${escapeHtml(x.label)}</span>
+            <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${x.count} 项</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+            <div class="h-full rounded-full transition-all" style="width:${(x.count / maxA * 100).toFixed(1)}%; background:${groupColor(x.key)};"></div>
+          </div>
+        </button>
+      `).join("");
+
+      // Discipline chart
+      const discMap = {};
+      STANDARDS.forEach(s => (s.disciplines || []).forEach(d => discMap[d] = (discMap[d] || 0) + 1));
+      const discData = Object.entries(discMap).sort((a, b) => b[1] - a[1]);
+      const maxD = Math.max(...discData.map(x => x[1]), 1);
+      const chartVars = ["--chart-1", "--chart-2", "--chart-3", "--chart-4", "--chart-5", "--chart-6"];
+
+      document.getElementById("chart-disciplines").innerHTML = discData.map(([d, c], idx) => `
+        <button type="button" data-jump-discipline="${escapeHtml(d)}" class="w-full text-left group cursor-pointer space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-[var(--foreground)] group-hover:text-[var(--link)]">${escapeHtml(d)}</span>
+            <span class="font-mono tabular-nums text-[var(--muted-foreground)]">${c} 项</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-[var(--background)] overflow-hidden">
+            <div class="h-full rounded-full transition-all" style="width:${(c / maxD * 100).toFixed(1)}%; background:var(${chartVars[idx % chartVars.length]});"></div>
+          </div>
+        </button>
+      `).join("");
+
+      // Recent updates (2024-2026)
+      const recent = STANDARDS.filter(s => (s.release_date || "") >= "2024-01-01")
+        .sort((a, b) => b.release_date.localeCompare(a.release_date));
+      document.getElementById("recent-updates-list").innerHTML = recent.map(s => `
+        <div class="p-2.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] flex items-start justify-between gap-2">
+          <button type="button" data-open-id="${escapeHtml(s.kb_id)}" class="text-left min-w-0 flex-1 cursor-pointer group">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="font-mono text-xs font-semibold text-[var(--foreground)] group-hover:text-[var(--link)]">${escapeHtml(s.doc_number)}</span>
+              <span class="px-1.5 py-0.5 rounded text-xs ${getAgencyBadgeClass(s.agency_system)}">${escapeHtml(s.agency_system)}</span>
+            </div>
+            <div class="text-xs text-[var(--foreground)] mt-0.5 truncate">${escapeHtml(s.title_zh)}</div>
+            <div class="text-xs text-[var(--muted-foreground)] mt-0.5 tabular-nums">${escapeHtml(s.release_date)} · ${escapeHtml(s.supersedes_ref || s.revision)}</div>
+          </button>
+          <input type="checkbox" data-select-id="${escapeHtml(s.kb_id)}" ${state.selectedIds.has(s.kb_id) ? "checked" : ""}
+            aria-label="选择 ${escapeHtml(s.doc_number)}"
+            class="std-checkbox mt-1 w-4 h-4 accent-[var(--primary)] cursor-pointer shrink-0" />
+        </div>
+      `).join("");
+    }
+
+    // Standard Set Builders (Markdown & Requirements Decomposition Prompt)
+    function getSelectedStandardsOrdered() {
+      return Array.from(state.selectedIds)
+        .map(id => byId.get(id))
+        .filter(Boolean)
+        .sort((a, b) => AGENCY_ORDER.indexOf(a.agency_system) - AGENCY_ORDER.indexOf(b.agency_system));
+    }
+
+    function buildMarkdownSet(items) {
+      if (!items.length) return "（请先在「标准多维检索」或「跨体系对标」中勾选至少 1 项标准，或点击左侧「载入通用必查基线」）";
+      const cn = items.filter(s => getAgencyGroup(s.agency_system) === "CN");
+      const intl = items.filter(s => getAgencyGroup(s.agency_system) !== "CN");
+      const lines = [
+        `# 选定航天产品设计标准基线清单（共 ${items.length} 项）`,
+        "",
+        `> 生成视角：中国航天主基准（${cn.length} 项）+ 国外/国际对标参考（${intl.length} 项）`,
+        ""
+      ];
+      const addSection = (title, list) => {
+        if (!list.length) return;
+        lines.push(`## ${title}（${list.length} 项）`, "");
+        lines.push("| 标准号 | 中文名称 | 体系 | 版本 | 合规分级 | 官方入口 |");
+        lines.push("| :--- | :--- | :---: | :--- | :---: | :---: |");
+        list.forEach(s => {
+          const c = s.compliance_level.startsWith("L1") ? "L1公开" : "L2索引";
+          lines.push(`| **${s.doc_number}** | ${s.title_zh} | ${s.agency_system} | ${s.revision} | ${c} | [官方源](${s.source_url}) |`);
+        });
+        lines.push("");
+      };
+      addSection("一、中国航天主合规标准", cn);
+      addSection("二、国外与国际对标参考标准", intl);
+      return lines.join("\n");
+    }
+
+    function buildDecompPrompt(items) {
+      if (!items.length) return "（请先勾选至少 1 项标准，系统将自动按「中国主合规标准 + 国际参考裁剪标准」组装航天产品需求分解提示词）";
+      const product = document.getElementById("wb-product-name").value.trim() || "【请填写目标航天产品与层级】";
+      const profile = document.getElementById("wb-mission-profile").value.trim() || "【请填写轨道、寿命与 SWaP 约束】";
+      const cn = items.filter(s => getAgencyGroup(s.agency_system) === "CN");
+      const intl = items.filter(s => getAgencyGroup(s.agency_system) !== "CN");
+      const fmt = list => list.length
+        ? list.map(s => `  - ${s.doc_number}《${s.title_zh}》（${s.revision}，${s.scope_track}）`).join("\n")
+        : "  - （未勾选，可按需补充）";
+
+      return `# 角色设定
+你是一名资深中国航天系统工程总体设计师，精通 GJB/QJ/GB-T 航天标准体系，同时熟悉 NASA、ESA/ECSS 与 CCSDS 国际公开工程规范。
+
+# 设计输入
+1. **目标产品与层级**：${product}
+2. **任务剖面与约束**：${profile}
+3. **本知识库选定的适用标准集（共 ${items.length} 项）**：
+- **主合规标准（中国航天，${cn.length} 项）**：
+${fmt(cn)}
+- **工程参考与裁剪标准（国外/国际，${intl.length} 项）**：
+${fmt(intl)}
+4. **补充输入（研制任务书 / 接口控制文件 ICD / 关键条款摘录）**：
+> 【在此粘贴任务书或具体标准条款内容】
+
+# 需求分解要求
+1. **中国为主、国际补强**：以中国航天标准作为主合规基线；对国内公开资料未细化的定量参数（如试验谱图细节、COTS 器件筛选、PCB 设计规则、PUS 服务编号），引用上述国际公开标准补齐并标注 \`[参考国际裁剪/待总体确认]\`。
+2. **多专业原子化分解**：按功能（FUN）、性能（PER）、接口（INT）、物理/SWaP（PHY）、环境试验（ENV）、六性与 FDIR（RAMS）、工艺与元器件（PRO）、验证（VER）8 大维度拆解。
+3. **输出需求追溯矩阵（RTM）**：
+   | 需求ID | 需求名称 | 类别 | 责任专业 | 量化指标与容差 | 强制级别（应/宜） | 依据标准及条款号 | 验证方法（I/A/D/T） | 状态（基线/TBD/裁剪） |
+4. **跨体系差异分析**：单独列出上述中外标准在试验量级、循环次数或设计裕度上的差异冲突点，并给出推荐工程取值。`;
+    }
+
+    function renderSelectionUI() {
+      const items = getSelectedStandardsOrdered();
+      const count = items.length;
+      const cnCount = items.filter(s => getAgencyGroup(s.agency_system) === "CN").length;
+      const intlCount = count - cnCount;
+
+      document.getElementById("top-selected-badge").textContent = count;
+      document.getElementById("tab-count-workbench").textContent = count;
+      document.getElementById("wb-count").textContent = count;
+      document.getElementById("float-count").textContent = count;
+      document.getElementById("float-split").textContent = `中国航天 ${cnCount} 项 · 国外/国际 ${intlCount} 项`;
+
+      const floatBar = document.getElementById("floating-bar");
+      floatBar.classList.toggle("hidden", count === 0 || state.activeTab === "workbench");
+
+      // Workbench list
+      const wbList = document.getElementById("wb-selected-list");
+      if (count === 0) {
+        wbList.innerHTML = `
+          <div class="p-6 rounded-md bg-[var(--background)] border border-dashed border-[var(--border)] text-center text-xs text-[var(--muted-foreground)] space-y-2">
+            <div>当前尚未选入任何标准</div>
+            <div>可在「标准多维检索」或「跨体系对标」中勾选，或点击右上角“载入通用必查基线”。</div>
+          </div>
+        `;
+      } else {
+        wbList.innerHTML = items.map(s => `
+          <div class="p-2 rounded-md bg-[var(--background)] border border-[var(--card-border)] flex items-center justify-between gap-2 text-xs">
+            <button type="button" data-open-id="${escapeHtml(s.kb_id)}" class="text-left min-w-0 flex-1 cursor-pointer group">
+              <div class="flex items-center gap-1.5">
+                <span class="font-mono font-semibold text-[var(--foreground)] group-hover:text-[var(--link)]">${escapeHtml(s.doc_number)}</span>
+                <span class="px-1.5 py-0.2 rounded ${getAgencyBadgeClass(s.agency_system)}">${escapeHtml(s.agency_system)}</span>
+              </div>
+              <div class="text-[var(--muted-foreground)] truncate mt-0.5">${escapeHtml(s.title_zh)}</div>
+            </button>
+            <button type="button" data-remove-id="${escapeHtml(s.kb_id)}" title="移出标准集" class="px-1.5 py-1 text-[var(--muted-foreground)] hover:text-[var(--error)] cursor-pointer shrink-0">✕</button>
+          </div>
+        `).join("");
+      }
+
+      // Workbench preview
+      const previewEl = document.getElementById("wb-output-preview");
+      previewEl.textContent = state.wbPreviewMode === "prompt"
+        ? buildDecompPrompt(items)
+        : buildMarkdownSet(items);
+    }
+
+    // Detail Drawer
+    function openDrawer(kbId) {
+      const s = byId.get(kbId);
+      if (!s) return;
+      state.drawerId = kbId;
+      const isL1 = s.compliance_level.startsWith("L1");
+      const refs = getSymmetricRefs(kbId);
+
+      document.getElementById("drawer-kbid").textContent = `${s.kb_id} · ${s.agency_system}`;
+      document.getElementById("drawer-compliance-slot").innerHTML =
+        `<span class="px-2 py-0.5 rounded text-xs ${isL1 ? "badge-l1" : "badge-l2"}">${escapeHtml(s.compliance_level)}</span>`;
+
+      const metaRows = [
+        ["标准体系", AGENCY_LABELS[s.agency_system] || s.agency_system],
+        ["文件类型", s.doc_type],
+        ["演进轨道", s.scope_track],
+        ["推荐优先级", s.priority_tier],
+        ["版本号", s.revision],
+        ["发布/复审日期", s.release_date],
+        ["有效状态", s.lifecycle_status],
+        ["入库形态", s.storage_mode],
+        ["替代关系", s.supersedes_ref || "—"],
+        ["核验状态", `${s.verified_status}（${s.last_checked_at}）`]
+      ];
+
+      document.getElementById("drawer-body").innerHTML = `
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 id="drawer-title" class="font-mono text-base sm:text-lg font-semibold text-[var(--foreground)]">${escapeHtml(s.doc_number)}</h2>
+            <span class="px-2 py-0.5 rounded text-xs ${getAgencyBadgeClass(s.agency_system)}">${escapeHtml(s.agency_system)}</span>
+          </div>
+          <div class="text-sm font-medium text-[var(--foreground)]">${escapeHtml(s.title_zh)}</div>
+          ${s.title_en ? `<div class="text-xs text-[var(--muted-foreground)]">${escapeHtml(s.title_en)}</div>` : ""}
+        </div>
+
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--card-border)] space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--foreground)]">核心适用范围与要点</div>
+          <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(s.scope_summary)}</p>
+          ${s.remarks ? `<div class="pt-1.5 mt-1.5 border-t border-[var(--card-border)] text-xs text-[var(--foreground)]"><span class="text-[var(--muted-foreground)]">工程备注：</span>${escapeHtml(s.remarks)}</div>` : ""}
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-[var(--foreground)]">专业域与适用产品层级</div>
+          <div class="flex flex-wrap gap-1.5 text-xs">
+            ${(s.disciplines || []).map(d => `<span class="px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">${escapeHtml(d)}</span>`).join("")}
+            ${(s.product_levels || []).map(l => `<span class="px-2 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(l)}</span>`).join("")}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 text-xs">
+          ${metaRows.map(([k, v]) => `
+            <div class="p-2 rounded bg-[var(--background)] border border-[var(--card-border)]">
+              <div class="text-[var(--muted-foreground)]">${escapeHtml(k)}</div>
+              <div class="text-[var(--foreground)] font-medium mt-0.5 break-words">${escapeHtml(v)}</div>
+            </div>
+          `).join("")}
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-xs font-semibold text-[var(--foreground)]">关联跨体系对标标准（双向检索 · ${refs.length} 项）</div>
+          ${refs.length === 0
+            ? `<div class="text-xs text-[var(--muted-foreground)]">暂无已关联的对标标准。</div>`
+            : `<div class="space-y-1.5">${refs.map(r => `
+                <button type="button" data-open-id="${escapeHtml(r.kb_id)}" class="w-full text-left p-2.5 rounded-md bg-[var(--background)] border border-[var(--card-border)] hover:border-[var(--primary)] transition-colors cursor-pointer flex items-center justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="font-mono text-xs font-semibold text-[var(--foreground)]">${escapeHtml(r.doc_number)}</span>
+                      <span class="px-1.5 py-0.2 rounded text-xs ${getAgencyBadgeClass(r.agency_system)}">${escapeHtml(r.agency_system)}</span>
+                    </div>
+                    <div class="text-xs text-[var(--muted-foreground)] truncate mt-0.5">${escapeHtml(r.title_zh)}</div>
+                  </div>
+                  <span class="text-xs text-[var(--link)] shrink-0">查看 →</span>
+                </button>
+              `).join("")}</div>`
+          }
+        </div>
+      `;
+
+      syncDrawerSelectButton();
+      document.getElementById("btn-drawer-open-source").href = s.source_url;
+      document.getElementById("detail-backdrop").classList.remove("hidden");
+    }
+
+    function syncDrawerSelectButton() {
+      if (!state.drawerId) return;
+      const btn = document.getElementById("btn-drawer-toggle-select");
+      const sel = state.selectedIds.has(state.drawerId);
+      btn.textContent = sel ? "✓ 已在标准集中（点击移出）" : "+ 选入标准集";
+      btn.classList.toggle("border-[var(--primary)]", sel);
+      btn.classList.toggle("text-[var(--primary)]", sel);
+    }
+
+    function closeDrawer() {
+      state.drawerId = null;
+      document.getElementById("detail-backdrop").classList.add("hidden");
+    }
+
+    function renderAll() {
+      syncControlUI();
+      renderExplorer();
+      renderMapping();
+      renderInsights();
+      renderSelectionUI();
+      if (state.drawerId) syncDrawerSelectButton();
+    }
+
+    function resetFilters() {
+      state.search = "";
+      state.track = "";
+      state.agencyGroup = "";
+      state.agencySub = "";
+      state.discipline = "";
+      state.level = "";
+      state.compliance = "";
+      state.priority = "";
+      state.recentOnly = false;
+      renderAll();
+    }
+
+    // Event Wiring
+    function bindEvents() {
+      // Tab switching
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTab = btn.dataset.tab;
+          renderAll();
+        });
+      });
+
+      document.getElementById("btn-open-workbench-top").addEventListener("click", () => {
+        state.activeTab = "workbench";
+        renderAll();
+      });
+
+      // KPI quick filters
+      document.querySelectorAll("[data-kpi-action]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const act = btn.dataset.kpiAction;
+          resetFilters();
+          state.activeTab = "explorer";
+          if (act === "china") state.agencyGroup = "CN";
+          else if (act === "foreign") {
+            state.agencyGroup = "";
+            state.sort = "china_first";
+            showToast("提示：可点击体系视角切换 NASA / ESA / CCSDS-ISO");
+          } else if (act === "l1") state.compliance = "L1-公开全文";
+          renderAll();
+        });
+      });
+
+      // Search & Filters
+      document.getElementById("search-input").addEventListener("input", e => {
+        state.search = e.target.value;
+        renderAll();
+      });
+      document.getElementById("btn-clear-search").addEventListener("click", () => {
+        state.search = "";
+        renderAll();
+      });
+
+      document.querySelectorAll(".track-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.track = btn.dataset.track;
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll(".agency-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.agencyGroup = btn.dataset.agencyGroup;
+          state.agencySub = "";
+          renderAll();
+        });
+      });
+
+      document.getElementById("filter-agency-sub").addEventListener("change", e => {
+        state.agencySub = e.target.value;
+        state.agencyGroup = state.agencySub ? getAgencyGroup(state.agencySub) : "";
+        renderAll();
+      });
+      document.getElementById("filter-discipline").addEventListener("change", e => {
+        state.discipline = e.target.value;
+        renderAll();
+      });
+      document.getElementById("filter-level").addEventListener("change", e => {
+        state.level = e.target.value;
+        renderAll();
+      });
+      document.getElementById("filter-compliance").addEventListener("change", e => {
+        state.compliance = e.target.value;
+        renderAll();
+      });
+      document.getElementById("filter-priority").addEventListener("change", e => {
+        state.priority = e.target.value;
+        renderAll();
+      });
+      document.getElementById("sort-select").addEventListener("change", e => {
+        state.sort = e.target.value;
+        renderAll();
+      });
+
+      // Mobile filter toggle
+      document.getElementById("btn-toggle-filters").addEventListener("click", () => {
+        document.getElementById("secondary-filters").classList.toggle("hidden");
+      });
+
+      // Presets
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = btn.dataset.preset;
+          resetFilters();
+          if (p === "general-t1") {
+            state.track = "通用基础";
+            state.priority = "Tier1-核心必查";
+          } else if (p === "env-test") {
+            state.discipline = "环境适应性与试验验证";
+          } else if (p === "comm-bus") {
+            state.discipline = "测控通信与总线协议";
+          } else if (p === "sw-cots") {
+            state.discipline = "软件与FPGA";
+          } else if (p === "recent-2024") {
+            state.recentOnly = true;
+            state.sort = "date_desc";
+          }
+          renderAll();
+        });
+      });
+
+      document.getElementById("btn-reset-filters").addEventListener("click", resetFilters);
+      document.getElementById("btn-empty-reset").addEventListener("click", resetFilters);
+
+      // Select / unselect filtered
+      document.getElementById("btn-select-filtered").addEventListener("click", () => {
+        const list = getFilteredStandards();
+        list.forEach(s => state.selectedIds.add(s.kb_id));
+        renderAll();
+        showToast(`已将当前 ${list.length} 项标准全部选入标准集`);
+      });
+      document.getElementById("btn-unselect-filtered").addEventListener("click", () => {
+        const list = getFilteredStandards();
+        list.forEach(s => state.selectedIds.delete(s.kb_id));
+        renderAll();
+      });
+
+      // Mapping filter
+      document.querySelectorAll(".map-filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.mapFilter = btn.dataset.mapFilter;
+          renderAll();
+        });
+      });
+
+      // Insights recent select
+      document.getElementById("btn-select-recent").addEventListener("click", () => {
+        const recent = STANDARDS.filter(s => (s.release_date || "") >= "2024-01-01");
+        recent.forEach(s => state.selectedIds.add(s.kb_id));
+        renderAll();
+        showToast(`已将 ${recent.length} 项 2024–2026 新版标准加入标准集`);
+      });
+
+      // Workbench controls
+      document.getElementById("btn-wb-load-baseline").addEventListener("click", () => {
+        const base = STANDARDS.filter(s => s.scope_track === "通用基础" && s.priority_tier === "Tier1-核心必查");
+        base.forEach(s => state.selectedIds.add(s.kb_id));
+        renderAll();
+        showToast(`已载入 ${base.length} 项通用必查基线标准`);
+      });
+      document.getElementById("btn-wb-clear").addEventListener("click", () => {
+        state.selectedIds.clear();
+        renderAll();
+      });
+      document.querySelectorAll(".wb-preview-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.wbPreviewMode = btn.dataset.preview;
+          renderAll();
+        });
+      });
+      document.getElementById("wb-product-name").addEventListener("input", renderSelectionUI);
+      document.getElementById("wb-mission-profile").addEventListener("input", renderSelectionUI);
+
+      // Copy & Export buttons
+      const doCopyMd = () => {
+        const items = getSelectedStandardsOrdered();
+        if (!items.length) return showToast("请先选择至少 1 项标准");
+        copyText(buildMarkdownSet(items), `已复制 ${items.length} 项标准的 Markdown 清单`);
+      };
+      const doCopyPrompt = () => {
+        const items = getSelectedStandardsOrdered();
+        if (!items.length) return showToast("请先选择至少 1 项标准");
+        copyText(buildDecompPrompt(items), `已复制含 ${items.length} 项标准的需求分解 Prompt`);
+      };
+
+      document.getElementById("btn-copy-md").addEventListener("click", doCopyMd);
+      document.getElementById("btn-copy-prompt").addEventListener("click", doCopyPrompt);
+      document.getElementById("btn-float-copy-md").addEventListener("click", doCopyMd);
+      document.getElementById("btn-float-copy-prompt").addEventListener("click", doCopyPrompt);
+      document.getElementById("btn-float-workbench").addEventListener("click", () => {
+        state.activeTab = "workbench";
+        renderAll();
+      });
+      document.getElementById("btn-float-clear").addEventListener("click", () => {
+        state.selectedIds.clear();
+        renderAll();
+      });
+
+      document.getElementById("btn-export-all-csv").addEventListener("click", () => {
+        downloadCsv(STANDARDS, "aerospace_standards_all_84.csv");
+      });
+      document.getElementById("btn-export-selected-csv").addEventListener("click", () => {
+        const items = getSelectedStandardsOrdered();
+        if (!items.length) return showToast("请先选择至少 1 项标准");
+        downloadCsv(items, `aerospace_standards_selected_${items.length}.csv`);
+      });
+
+      // Delegated clicks for cards, checkboxes, topic select, chart jumps, remove buttons
+      document.body.addEventListener("change", e => {
+        const cb = e.target.closest(".std-checkbox");
+        if (!cb) return;
+        const id = cb.dataset.selectId;
+        if (cb.checked) state.selectedIds.add(id);
+        else state.selectedIds.delete(id);
+        renderAll();
+      });
+
+      document.body.addEventListener("click", e => {
+        const openBtn = e.target.closest("[data-open-id]");
+        if (openBtn) {
+          openDrawer(openBtn.dataset.openId);
+          return;
+        }
+        const rmBtn = e.target.closest("[data-remove-id]");
+        if (rmBtn) {
+          state.selectedIds.delete(rmBtn.dataset.removeId);
+          renderAll();
+          return;
+        }
+        const topicBtn = e.target.closest("[data-select-topic]");
+        if (topicBtn) {
+          const t = MAPPING_TOPICS.find(x => x.id === topicBtn.dataset.selectTopic);
+          if (t) {
+            const ids = [...new Set([...t.cn, ...t.nasa, ...t.ecss, ...t.intl])];
+            ids.forEach(id => state.selectedIds.add(id));
+            renderAll();
+            showToast(`已将「${t.title}」专题 ${ids.length} 项标准加入标准集`);
+          }
+          return;
+        }
+        const jumpA = e.target.closest("[data-jump-agency]");
+        if (jumpA) {
+          resetFilters();
+          state.agencySub = jumpA.dataset.jumpAgency;
+          state.agencyGroup = getAgencyGroup(state.agencySub);
+          state.activeTab = "explorer";
+          renderAll();
+          return;
+        }
+        const jumpD = e.target.closest("[data-jump-discipline]");
+        if (jumpD) {
+          resetFilters();
+          state.discipline = jumpD.dataset.jumpDiscipline;
+          state.activeTab = "explorer";
+          renderAll();
+        }
+      });
+
+      // Drawer controls
+      document.getElementById("btn-close-drawer").addEventListener("click", closeDrawer);
+      document.getElementById("detail-backdrop").addEventListener("click", e => {
+        if (e.target.id === "detail-backdrop") closeDrawer();
+      });
+      document.getElementById("btn-drawer-toggle-select").addEventListener("click", () => {
+        if (!state.drawerId) return;
+        if (state.selectedIds.has(state.drawerId)) state.selectedIds.delete(state.drawerId);
+        else state.selectedIds.add(state.drawerId);
+        renderAll();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && state.drawerId) closeDrawer();
+      });
+    }
+
+    initStaticData();
+    bindEvents();
+    renderAll();
+  </script>
+</body>
+</html>
